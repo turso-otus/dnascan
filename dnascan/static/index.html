@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>DNA-tutkimusvertailu</title>
+<style>
+:root {
+  --paper: #eef2f3;
+  --surface: #ffffff;
+  --ink: #12303a;
+  --muted: #5a727a;
+  --line: #d3dcdf;
+  --action: #1f5f7a;
+  --action-ink: #ffffff;
+  /* the four bases, coloured as on a sequencing trace */
+  --base-a: #2e8b57;
+  --base-c: #2f6fb5;
+  --base-g: #a8770a;
+  --base-t: #c2413b;
+  --base-x: #6b7d84;
+  --new: #5b3fa6;
+  --changed: #a8770a;
+  --removed: #6b7d84;
+  --warn-bg: #fdf3d7;
+  --warn-ink: #5c4300;
+  --bad-bg: #fbe6e4;
+  --bad-ink: #7d1f1a;
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+a { color: var(--action); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* --- header ------------------------------------------------------------- */
+.top { background: var(--ink); color: #fff; padding: 22px 0 18px; }
+.top .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: end; }
+.top h1 { margin: 0; font-size: 1.6rem; font-weight: 600; letter-spacing: -0.01em; }
+.top .file { margin: 2px 0 0; color: #c4d4d9; font-size: 0.95rem; }
+.top .actions { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { border: 1px solid transparent; border-radius: 6px; padding: 9px 16px; cursor: pointer; font-weight: 600; background: var(--action); color: var(--action-ink); }
+.btn:hover { filter: brightness(1.1); }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.top .btn { background: #fff; color: var(--ink); }
+.top .btn.quiet { background: transparent; color: #fff; border-color: #6d8891; }
+.btn.small { padding: 5px 12px; font-weight: 500; background: var(--surface); color: var(--action); border-color: var(--line); }
+.notice { background: var(--warn-bg); color: var(--warn-ink); font-size: 0.93rem; padding: 9px 0; border-bottom: 1px solid #ecd9a0; }
+.notice p { margin: 0; max-width: 78ch; }
+
+/* --- status ------------------------------------------------------------- */
+.status { padding: 14px 0 0; }
+.message { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--action); border-radius: 6px; padding: 12px 16px; margin-bottom: 10px; }
+.message.error { border-left-color: var(--base-t); background: var(--bad-bg); color: var(--bad-ink); }
+.message.warn { border-left-color: var(--base-g); background: var(--warn-bg); color: var(--warn-ink); }
+.message p { margin: 0; max-width: 78ch; }
+.message p + p { margin-top: 4px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--action); transition: width 0.4s; }
+.bar.unknown i { width: 30%; animation: slide 1.4s linear infinite; }
+@keyframes slide { from { margin-left: -30%; } to { margin-left: 100%; } }
+@media (prefers-reduced-motion: reduce) { .bar.unknown i { animation: none; width: 100%; opacity: 0.4; } .bar i { transition: none; } }
+.sources { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 0.88rem; color: var(--muted); }
+
+/* --- tabs --------------------------------------------------------------- */
+.tabs { display: flex; gap: 4px; margin-top: 18px; border-bottom: 2px solid var(--ink); overflow-x: auto; }
+.tab { border: 0; background: transparent; padding: 10px 16px; cursor: pointer; font-weight: 600; border-radius: 6px 6px 0 0; white-space: nowrap; color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+.tab .n { font-weight: 400; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.tab .n.fresh { background: var(--new); color: #fff; border-radius: 10px; padding: 1px 8px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 8px 8px; padding: 16px 18px 20px; margin-bottom: 40px; }
+.intro { margin: 0 0 14px; max-width: 78ch; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 6px; }
+.filters input[type="search"] { flex: 1 1 240px; min-width: 0; }
+.filters input, .filters select { border: 1px solid #9fb0b6; border-radius: 6px; padding: 7px 10px; background: #fff; max-width: 100%; }
+.filters select { max-width: 320px; }
+.count { color: var(--muted); font-size: 0.9rem; margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+
+/* --- hit rows ----------------------------------------------------------- */
+.hits { list-style: none; margin: 0; padding: 0; }
+.hit { border-top: 1px solid var(--line); padding: 14px 0; display: grid; grid-template-columns: 96px 1fr auto; gap: 4px 18px; align-items: start; }
+.hit.gone { opacity: 0.7; }
+.geno { display: flex; gap: 4px; flex-wrap: wrap; }
+.base { width: 34px; height: 40px; border-radius: 5px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1.25rem; background: var(--base-x); }
+.base.A { background: var(--base-a); } .base.C { background: var(--base-c); }
+.base.G { background: var(--base-g); } .base.T { background: var(--base-t); }
+.base.risk { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ink); }
+.diplo { font-weight: 700; font-size: 0.95rem; line-height: 1.3; word-break: break-word; }
+.copies { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+.hit h3 { margin: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.3; }
+.meta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+.summary { margin: 6px 0 0; max-width: 72ch; }
+.orig { font-size: 0.85rem; color: var(--muted); margin-top: 1px; }
+.explain { margin: 7px 0 0; max-width: 72ch; }
+.summary.source-text { font-size: 0.92rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; }
+.summary.source-text b { font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.tag.alert { background: var(--bad-bg); color: var(--bad-ink); border-color: #efc3bf; }
+.tag.caution { background: var(--warn-bg); color: var(--warn-ink); border-color: #ecd9a0; }
+.tag.new { background: var(--new); color: #fff; border-color: var(--new); }
+.tag.changed { background: var(--changed); color: #fff; border-color: var(--changed); }
+.tag.removed { background: var(--removed); color: #fff; border-color: var(--removed); }
+.evidence { text-align: right; min-width: 132px; max-width: 190px; font-size: 0.82rem; color: var(--muted); }
+.evidence .scale + .scale { margin-top: 10px; }
+.evidence .scale-name { display: block; }
+.evidence .scale-value { display: block; color: var(--ink); font-weight: 600; font-size: 0.9rem; }
+/* evidence strength drawn as gel bands: more bands, stronger support */
+.bands { display: inline-grid; grid-auto-flow: column; gap: 3px; margin-bottom: 3px; }
+.bands i { width: 18px; height: 9px; border-radius: 2px; background: var(--line); }
+.bands i.on { background: var(--ink); }
+.more { grid-column: 2 / -1; }
+.more summary { cursor: pointer; color: var(--action); font-size: 0.9rem; width: fit-content; }
+.more dl { margin: 8px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 3px 16px; font-size: 0.9rem; max-width: 80ch; }
+.more dt { color: var(--muted); }
+.more dd { margin: 0; word-break: break-word; }
+.advice { margin: 8px 0 0; padding: 8px 12px; background: var(--warn-bg); color: var(--warn-ink); border-radius: 5px; font-size: 0.9rem; max-width: 76ch; }
+.diff s { color: var(--muted); }
+.empty { padding: 26px 0 10px; max-width: 64ch; }
+.empty h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.empty p { margin: 0 0 8px; color: var(--muted); }
+.pager { display: flex; gap: 10px; align-items: center; margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
+
+/* --- gene coverage ------------------------------------------------------ */
+.genes { margin: 0 0 22px; }
+.genes h2 { font-size: 1.1rem; margin: 0 0 4px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--line); padding: 6px 12px 6px 0; white-space: nowrap; }
+td { border-bottom: 1px solid var(--line); padding: 7px 12px 7px 0; vertical-align: top; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.notes { color: var(--muted); padding-top: 0; max-width: 78ch; }
+tr.has-notes td { border-bottom: 0; padding-bottom: 4px; }
+.state { white-space: nowrap; font-weight: 600; }
+.state::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; background: var(--base-x); }
+.state.ok::before { background: var(--base-a); }
+.state.partial::before { background: var(--base-g); }
+.state.unclear::before { background: var(--base-t); }
+.state.none::before { background: transparent; border: 2px solid var(--base-x); }
+.state.presumed::before { background: transparent; border: 2px dashed var(--base-g); }
+td.notes details { margin-top: 4px; }
+td.notes summary { cursor: pointer; color: var(--ink); }
+.presumed-result { color: var(--muted); }
+
+@media (max-width: 640px) {
+  .hit { grid-template-columns: 1fr; }
+  .evidence { text-align: left; }
+  .more { grid-column: 1; }
+  .top .actions { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>DNA-tutkimusvertailu</h1>
+      <p class="file" id="fileinfo">Ladataan…</p>
+    </div>
+    <div class="actions">
+      <input type="file" id="file" hidden accept=".txt,text/plain">
+      <button class="btn quiet" id="choose" type="button">Valitse raakadatatiedosto</button>
+      <button class="btn" id="update" type="button" disabled>Päivitä lähteet</button>
+    </div>
+  </div>
+</header>
+<div class="notice"><div class="wrap">
+  <p>Tämä ei ole lääketieteellinen diagnoosi. 23andMen sirudata antaa harvinaisista muutoksista usein vääriä positiivisia. Varmista vakava löydös kliinisellä testillä äläkä muuta lääkitystä puhumatta lääkärin kanssa.</p>
+</div></div>
+
+<main class="wrap">
+  <section class="status" id="status" aria-live="polite"></section>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <section class="panel" id="panel" role="tabpanel"></section>
+</main>
+
+<script>
+"use strict";
+const TABS = [
+  { id: "news", label: "Uutta", sources: null,
+    intro: "Osumat, jotka ovat tulleet, muuttuneet tai poistuneet sen jälkeen, kun viimeksi merkitsit ne nähdyiksi." },
+  { id: "health", label: "Terveys", sources: ["clinvar"],
+    intro: "ClinVarin luokittelemat muutokset, joista sinulla on vähintään yksi kopio. Yksi kopio peittyvästi periytyvästä muutoksesta tarkoittaa yleensä kantajuutta, ei sairautta. Insertioista ja deleetioista näytetään vain yksiselitteiset tapaukset.",
+    levels: [[0, "Kaikki tarkastustasot"], [1, "Vähintään 1 tähti"], [2, "Vähintään 2 tähteä"], [3, "Asiantuntijapaneeli tai hoitosuositus"]] },
+  { id: "traits", label: "Tutkimusyhteydet", sources: ["gwas"],
+    intro: "GWAS Catalogin tutkimusyhteydet, joissa sinulla on tutkimuksen vaikutusalleeli. Yhteys on tilastollinen havainto suuressa ihmisjoukossa, ei toteamus sinusta. Varmuus kertoo, kuinka varmasti yhteys on todellinen. Vaikutus kertoo, kuinka suureen eroon alleeli liittyy, ja ero on yleensä pieni. Yhteys ei todista, että alleeli aiheuttaa eron.",
+    levels: [[0, "Kaikki varmuustasot"], [2, "Vähintään vahva varmuus (p ≤ 1e-10)"], [3, "Hyvin vahva varmuus (p ≤ 1e-20)"]],
+    kinds: [["traits", "Sairaudet ja ominaisuudet"], ["measurements", "Laboratorio- ja pitoisuusmittaukset"], ["", "Kaikki tutkimusyhteydet"]] },
+  { id: "drugs", label: "Lääkkeet", sources: ["cpic", "pgx"],
+    intro: "CPIC:n lääkesuositukset niistä geeneistä, joissa raakadatassasi näkyi muutos, sekä ClinPGx:n yksittäisten geenimerkkien annotaatiot. Geenistä, jossa ei näkynyt muutosta, ei näytetä suositusta, ellei kaikkia sen kohtia voitu tarkistaa.",
+    levels: [[0, "Kaikki näyttötasot"], [3, "Vähintään kohtalainen näyttö"], [4, "Vain vahva näyttö"]] },
+];
+const SOURCE_NAMES = { clinvar: "ClinVar", gwas: "GWAS Catalog", cpic: "CPIC", pgx: "ClinPGx" };
+const STEP_NAMES = { lataus: "Ladataan", vertailu: "Verrataan" };
+const STATUS_NAMES = { new: "Uusi", changed: "Muuttunut", removed: "Poistunut" };
+const CATEGORY_NAMES = {
+  "patogeeninen": "Patogeeninen", "lääkevaste": "Lääkevaste", "riskitekijä": "Riskitekijä",
+  "Efficacy": "Teho", "Toxicity": "Haittavaikutukset", "Dosage": "Annostus",
+  "Metabolism/PK": "Aineenvaihdunta elimistössä", "PD": "Vaikutustapa", "Other": "Muu vaste",
+};
+// ClinPGx joins several categories with ";"
+const categoryName = c => String(c || "").split(";").map(x => CATEGORY_NAMES[x.trim()] || x.trim()).join(", ");
+const TRACKED_NAMES = {
+  significance: "Luokitus", review_status: "Tarkastustaso", phenotypes: "Tila",
+  p_value: "p-arvo", effect: "Vaikutus", trait: "Ominaisuus",
+  level: "Näyttötaso", text: "Tulkinta", drugs: "Lääkkeet",
+  diplotype: "Alleelit", phenotype: "Fenotyyppi", implications: "Merkitys",
+  recommendation: "Suositus", classification: "Suosituksen vahvuus",
+};
+const GENE_STATES = {
+  "arvioitu": ["ok", "Arvioitu"], "osittainen": ["partial", "Osittain arvioitu"],
+  "oletus": ["presumed", "Oletus, ei todettu"],
+  "epäselvä": ["unclear", "Epäselvä"], "ei tulkittavissa": ["unclear", "Ei tulkittavissa"],
+  "ei arvioitavissa": ["none", "Ei arvioitavissa"],
+};
+const PAGE = 50;
+const state = { tab: "health", q: "", level: 0, category: "", kind: "traits", offset: 0, status: null, wasRunning: false, uploading: false, flash: null };
+
+// Everything from the sources is placed with textContent, never parsed as HTML.
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) {
+    if (c === null || c === undefined || c === false) continue;
+    node.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return node;
+}
+const num = n => Number(n).toLocaleString("fi-FI");
+const date = iso => { const d = new Date(iso); return isNaN(d) ? (iso || "") : d.toLocaleDateString("fi-FI"); };
+const mb = n => (n / 1048576).toFixed(n > 10485760 ? 0 : 1).replace(".", ",") + " Mt";
+function link(href, text) {
+  let safe = "#";
+  try { const u = new URL(/^https?:/i.test(href) ? href : "https://" + href); if (u.protocol === "https:" || u.protocol === "http:") safe = u.href; } catch (e) {}
+  return el("a", { href: safe, target: "_blank", rel: "noopener noreferrer" }, text);
+}
+async function api(path, options) {
+  const res = await fetch(path, options);
+  let data = null;
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) throw new Error((data && data.error) || "Pyyntö epäonnistui (" + res.status + ")");
+  return data;
+}
+
+// --- header and status ------------------------------------------------------
+function renderStatus() {
+  const st = state.status, box = document.getElementById("status");
+  const info = document.getElementById("fileinfo"), upd = document.getElementById("update");
+  box.replaceChildren();
+  if (!st) return;
+  const running = st.update.running;
+  info.textContent = st.file
+    ? num(st.file.count) + " geenimerkkiä ladattu " + date(st.file.loaded) + (st.file.build ? ", genomiversio " + st.file.build : "")
+    : "Raakadatatiedostoa ei ole vielä valittu";
+  upd.disabled = !st.file || running || state.uploading;
+  document.getElementById("choose").disabled = running || state.uploading;
+
+  if (state.flash) box.append(el("div", { class: "message " + state.flash.kind }, el("p", {}, state.flash.text)));
+  if (st.file && st.file.build !== 37) {
+    box.append(el("div", { class: "message warn" }, el("p", {},
+      "Tiedoston genomiversio ei ole 37, joten ClinVar-vertailu tehdään vain rs-tunnisteilla ja osa merkeistä jää pois.")));
+  }
+  if (running) {
+    const u = st.update, known = u.total_bytes > 0;
+    const what = (STEP_NAMES[u.step] || "Valmistellaan") + " " + (SOURCE_NAMES[u.source] || "") +
+      (u.step === "lataus" && u.done_bytes ? " " + mb(u.done_bytes) + (known ? " / " + mb(u.total_bytes) : "") : "");
+    const bar = el("div", { class: "bar" + (known ? "" : " unknown") }, el("i", {}));
+    if (known) bar.firstChild.style.width = Math.round(100 * u.done_bytes / u.total_bytes) + "%";
+    box.append(el("div", { class: "message" },
+      el("p", {}, what.trim() + "…"),
+      el("p", {}, "Ensimmäinen päivitys lataa noin 550 Mt ja kestää useita minuutteja."), bar));
+  } else {
+    // errors of the last run, plus ones stored from before a restart
+    const errors = Object.assign({}, st.update.errors || {});
+    for (const [src, s] of Object.entries(st.sources)) if (s.error && !errors[src]) errors[src] = s.error;
+    for (const [src, text] of Object.entries(errors)) {
+      box.append(el("div", { class: "message error" },
+        el("p", {}, SOURCE_NAMES[src] ? SOURCE_NAMES[src] + " jäi päivittämättä. Sen aiemmat tulokset ovat ennallaan." : "Päivitys ei käynnistynyt."), el("p", {}, text)));
+    }
+  }
+  const versions = Object.entries(st.sources).filter(([, s]) => s.version);
+  if (versions.length) {
+    box.append(el("ul", { class: "sources" }, versions.map(([, s]) =>
+      el("li", {}, link(s.homepage, s.label), " " + date(s.version) + ", " + s.license))));
+  }
+}
+
+function renderTabs() {
+  const st = state.status, bar = document.getElementById("tabs");
+  bar.replaceChildren(...TABS.map(t => {
+    let n = 0;
+    if (st) n = t.sources ? t.sources.reduce((a, s) => a + (st.counts[s] || 0), 0) : st.counts.news;
+    const fresh = t.id === "news" && n > 0;
+    return el("button", { class: "tab", role: "tab", type: "button", "aria-selected": String(state.tab === t.id),
+      onclick: () => { Object.assign(state, { tab: t.id, q: "", level: 0, category: "", offset: 0 }); renderTabs(); renderPanel(); } },
+      t.label, el("span", { class: "n" + (fresh ? " fresh" : "") }, num(n)));
+  }));
+}
+
+// --- hit rows ----------------------------------------------------------------
+function bands(on, of) {
+  return el("span", { class: "bands", "aria-hidden": "true" },
+    Array.from({ length: of }, (_, i) => el("i", { class: i < on ? "on" : "" })));
+}
+function genotype(hit) {
+  if (hit.source === "cpic") return el("div", { class: "diplo" }, hit.genotype);
+  const risk = hit.detail.risk_allele;
+  return el("div", { class: "geno", "aria-label": "Genotyyppisi " + hit.genotype },
+    [...(hit.genotype || "")].map(b => el("span", { class: "base " + b + (b === risk ? " risk" : "") }, b)));
+}
+function rows(pairs) {
+  return el("dl", {}, pairs.filter(p => p[1] !== "" && p[1] !== null && p[1] !== undefined)
+    .flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]));
+}
+function text(v) {
+  if (v && typeof v === "object") return Object.entries(v).map(([k, x]) => k + ": " + (x === null ? "ei tiedossa" : x)).join("; ");
+  return v === null || v === undefined || v === "" ? "ei tiedossa" : String(v);
+}
+function renderHit(hit) {
+  const d = hit.detail || {}, tags = [], meta = [], more = [];
+  const ex = hit.explain || {};
+  let advice = null, scale = 4, evidenceText = hit.evidence_label, original = null, summaryLabel = null;
+  if (hit.status) tags.push(el("span", { class: "tag " + hit.status }, STATUS_NAMES[hit.status]));
+
+  if (hit.source === "clinvar") {
+    const pathogenic = hit.category === "patogeeninen";
+    tags.push(el("span", { class: "tag" + (pathogenic ? " alert" : "") }, CATEGORY_NAMES[hit.category] || hit.category));
+    if (ex.title_fi) original = "ClinVarissa: " + hit.title;
+    if (d.indel) tags.push(el("span", { class: "tag caution" }, "Insertio tai deleetio, tulkinta epävarmempi"));
+    meta.push(hit.gene, hit.rsid, hit.copies === 2 ? "2 kopiota" : "1 kopio");
+    more.push(["Luokitus", d.tracked.significance], ["Muutos", d.name], ["Tarkastustaso", d.tracked.review_status],
+      ["Arvioitu viimeksi", d.last_evaluated === "-" ? "" : d.last_evaluated], ["Lähde", link(hit.url, "Avaa ClinVarissa")]);
+    if (pathogenic) advice = "Sirudatan harvinaiset löydökset ovat usein vääriä positiivisia. Varmista tämä kliinisellä geenitestillä ennen kuin teet johtopäätöksiä.";
+  } else if (hit.source === "gwas") {
+    scale = 3;
+    meta.push(hit.gene, hit.rsid, "vaikutusalleeli " + d.risk_allele + ", sinulla " + hit.copies + (hit.copies === 1 ? " kopio" : " kopiota"));
+    if (ex.title_fi) original = "Tutkimuksessa: " + hit.title;
+    else if (hit.category && hit.category !== hit.title) tags.push(el("span", { class: "tag" }, hit.category));
+    more.push(["Ominaisuus lähteessä", hit.category], ["Vaikutus (OR tai beta)", d.effect], ["Luottamusväli", d.ci],
+      ["Vaikutusalleelin yleisyys", d.risk_freq === "NR" ? "" : d.risk_freq],
+      ["Tutkimus", [d.author, d.date].filter(Boolean).join(", ")],
+      ["Julkaisu", d.pubmed ? link("https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(d.pubmed) + "/", "PubMed " + d.pubmed) : ""],
+      ["Lähde", link(hit.url, "Avaa GWAS Catalogissa")]);
+  } else if (hit.source === "cpic") {
+    meta.push(hit.gene, d.population && d.population !== "general" ? "ryhmä: " + d.population : "");
+    // actionable is null when CPIC itself gives no interpretation (indeterminate)
+    if (d.actionable === true) tags.push(el("span", { class: "tag alert" }, "Poikkeava tulos"));
+    else if (d.actionable === false) tags.push(el("span", { class: "tag" }, "Tavanomainen tulos"));
+    else tags.push(el("span", { class: "tag caution" }, "CPIC ei anna tulokselle tulkintaa"));
+    const missing = d.missing_genes || [];
+    if (missing.length) tags.push(el("span", { class: "tag caution" }, "Ei arvioitu: " + missing.join(", ")));
+    else if (d.uncertain) tags.push(el("span", { class: "tag caution" }, "Muita alleeleja ei voitu sulkea pois"));
+    summaryLabel = "CPIC:n suositus (englanniksi)";
+    more.push(["Fenotyyppi", text(d.tracked.phenotype)], ["Merkitys", d.implications], ["Suosituksen vahvuus", d.tracked.classification],
+      ["Huomioita", d.comments === "n/a" ? "" : d.comments], ["Hoitosuositus", link(hit.url, d.guideline || "Avaa CPIC-suositus")]);
+    if (missing.length) advice = "Suositus on tilanteeseen, jossa geeniä " + missing.join(", ") + " ei ole testattu. Sen tulos voi muuttaa suositusta. Katso geenien tila kattavuustaulukosta.";
+    else if (d.uncertain) advice = "Tulos perustuu vain niihin kohtiin, jotka siru mittaa. Katso kattavuustaulukosta, mitä alleeleja ei voitu sulkea pois.";
+  } else {
+    meta.push(hit.gene, hit.rsid, categoryName(hit.category));
+    summaryLabel = "ClinPGx:n kuvaus (englanniksi)";
+    tags.push(el("span", { class: "tag" }, "Yksittäinen geenimerkki"));
+    more.push(["Tila", d.phenotypes], ["Lähde", link(hit.url, "Avaa ClinPGx:ssä")]);
+  }
+  if (hit.status === "changed" && hit.prev) {
+    for (const [k, old] of Object.entries(hit.prev)) {
+      const now = d.tracked[k];
+      if (text(old) !== text(now)) more.unshift([TRACKED_NAMES[k] || k, el("span", { class: "diff" }, el("s", {}, text(old)), " → " + text(now))]);
+    }
+  }
+  // Certainty and effect size are different things and are shown as separate scales.
+  if (ex.certainty) more.push(["Varmuus", ex.certainty.help]);
+  if (ex.effect) more.push(["Vaikutuksen suuruus", ex.effect.help]);
+  const scales = [el("div", { class: "scale" },
+    el("span", { class: "scale-name" }, "Varmuus"),
+    bands(Math.min(hit.evidence, scale), scale),
+    ex.certainty ? el("span", { class: "scale-value" }, ex.certainty.label) : null,
+    el("span", {}, evidenceText))];
+  if (ex.effect) scales.push(el("div", { class: "scale" },
+    el("span", { class: "scale-name" }, "Vaikutus"),
+    ex.effect.level ? bands(ex.effect.level, 4) : null,
+    el("span", { class: "scale-value" }, ex.effect.label),
+    ex.effect.direction ? el("span", {}, ex.effect.direction === "up" ? "liittyy suurempaan" : "liittyy pienempään") : null));
+  return el("li", { class: "hit" + (hit.status === "removed" ? " gone" : "") },
+    el("div", {}, genotype(hit)),
+    el("div", {},
+      el("h3", {}, ex.title_fi || hit.title || "Nimetön"),
+      original ? el("div", { class: "orig" }, original) : null,
+      el("div", { class: "meta" }, meta.filter(Boolean).map(m => el("span", {}, m))),
+      ex.sentence ? el("p", { class: "explain" }, ex.sentence) : null,
+      hit.summary && hit.source !== "clinvar" ? el("p", { class: "summary source-text" }, summaryLabel ? el("b", {}, summaryLabel + ": ") : null, hit.summary) : null,
+      hit.status === "removed" ? el("p", { class: "summary" }, "Lähde ei enää tue tätä osumaa: luokitus on muuttunut tai tieto on poistettu.") : null,
+      tags.length ? el("div", { class: "tags" }, tags) : null),
+    el("div", { class: "evidence" }, scales),
+    el("details", { class: "more", open: hit.status === "changed" }, el("summary", {}, "Tiedot ja lähde"), rows(more),
+      advice ? el("p", { class: "advice" }, advice) : null));
+}
+
+// --- gene coverage -----------------------------------------------------------
+function renderGenes(genes) {
+  if (!genes.length) return null;
+  const body = genes.flatMap(g => {
+    const [cls, label] = GENE_STATES[g.status] || ["none", g.status];
+    const result = g.alternatives.length
+      ? g.alternatives.map(a => a.diplotype + " (" + (a.phenotype || "fenotyyppi ei tiedossa") + ")").join(" tai ")
+      : g.diplotypes.join(" tai ");
+    const notes = g.notes.length ? el("tr", { class: "gene-notes" }, el("td", { class: "notes", colspan: 5 }, g.notes.join(" "),
+      (g.not_excluded || []).length > 8 ? el("details", {},
+        el("summary", {}, "Näytä kaikki " + g.not_excluded.length + " alleelia, joita ei voitu sulkea pois"),
+        g.not_excluded.join(", ")) : null)) : null;
+    return [el("tr", { class: notes ? "has-notes" : "" },
+      el("td", {}, el("strong", {}, g.gene)),
+      el("td", {}, el("span", { class: "state " + cls }, label)),
+      el("td", {}, result || "–"),
+      el("td", {}, g.status === "oletus" && g.phenotype
+        ? el("span", { class: "presumed-result" }, "Oletus: " + g.phenotype) : (g.phenotype || "–")),
+      el("td", { class: "num" }, g.total ? g.covered + " / " + g.total : "–")), notes];
+  });
+  return el("div", { class: "genes" },
+    el("h2", {}, "Mitä lääkegeeneistä voitiin arvioida"),
+    el("p", { class: "intro" }, "Lyhyt osumalista ei tarkoita, että lääkkeet sopivat sinulle. Tulos pätee vain niihin kohtiin, jotka siru mittaa: ”kohtia sirulla” kertoo, kuinka moni geenin määrittävistä kohdista löytyi raakadatastasi. ”Oletus” tarkoittaa, että mitatuissa kohdissa ei näkynyt muutoksia, mutta muutosta ei voitu sulkea pois. Siitä ei näytetä lääkesuositusta."),
+    el("div", { class: "table-wrap" }, el("table", {},
+      el("thead", {}, el("tr", {}, ["Geeni", "Tila", "Alleelit", "Fenotyyppi", "Kohtia sirulla"].map(h => el("th", { scope: "col" }, h)))),
+      el("tbody", {}, body))));
+}
+
+// --- panel -------------------------------------------------------------------
+function emptyState(tab) {
+  const st = state.status;
+  if (!st || !st.file) return el("div", { class: "empty" },
+    el("h2", {}, "Aloita valitsemalla 23andMe-raakadatatiedosto"),
+    el("p", {}, "Lataa tiedosto 23andMe-tililtäsi kohdasta Settings, 23andMe Data, Download raw data. Pura zip-paketti ja valitse sen sisältämä tekstitiedosto."),
+    el("p", {}, "Tiedosto luetaan vain tälle koneelle. Verkosta haetaan ainoastaan julkiset tietokannat kokonaisina, eikä pyyntöihin lisätä mitään DNA-datastasi."));
+  if (!Object.values(st.sources).some(s => s.version)) return el("div", { class: "empty" },
+    el("h2", {}, "Hae seuraavaksi tutkimuslähteet"),
+    el("p", {}, "Paina Päivitä lähteet. Ensimmäinen kerta lataa noin 550 Mt ja muodostaa lähtötason, johon myöhemmät päivitykset verrataan."));
+  // a source that has not been compared against this file must not read as "no hits"
+  const pending = (tab.sources || []).filter(s => !st.sources[s].version);
+  if (pending.length) return el("div", { class: "empty" },
+    el("h2", {}, "Vertailua ei ole vielä tehty"),
+    el("p", {}, pending.map(s => SOURCE_NAMES[s]).join(" ja ") + ": lähdettä ei ole vielä verrattu tähän tiedostoon. Paina Päivitä lähteet."),
+    pending.filter(s => st.sources[s].error).map(s => el("p", {}, SOURCE_NAMES[s] + ": " + st.sources[s].error)));
+  if (tab.id === "news") return el("div", { class: "empty" },
+    el("h2", {}, "Ei uutta"),
+    el("p", {}, "Lähteistä ei ole tullut muutoksia osumiisi sen jälkeen, kun viimeksi merkitsit ne nähdyiksi. Paina Päivitä lähteet hakeaksesi uusimmat versiot."));
+  return el("div", { class: "empty" }, el("h2", {}, "Ei osumia näillä rajauksilla"),
+    el("p", {}, state.q || state.level || state.category || (tab.kinds && state.kind) ? "Kokeile väljempää hakua tai poista rajaus." : (tab.id === "drugs"
+      ? "Raakadatastasi ei löytynyt lääkegeenien muutoksia, joihin lähteissä on suositus. Tämä ei tarkoita, että lääkkeet sopivat sinulle: katso kattavuustaulukosta, mitä voitiin arvioida."
+      : "Tästä lähteestä ei löytynyt genotyyppiisi sopivia osumia.")));
+}
+
+let panelRun = 0;
+async function renderPanel() {
+  const run = ++panelRun, tab = TABS.find(t => t.id === state.tab), panel = document.getElementById("panel");
+  const params = new URLSearchParams({ limit: PAGE, offset: state.offset });
+  if (tab.sources) params.set("source", tab.sources.join(",")); else params.set("news", "1");
+  if (state.q) params.set("q", state.q);
+  if (state.level) params.set("min_evidence", state.level);
+  if (state.category) params.set("category", state.category);
+  const kind = tab.kinds ? state.kind : "";
+  if (kind) params.set("kind", kind);
+  let data, cats = [], genes = [];
+  try {
+    const jobs = [api("/api/hits?" + params)];
+    jobs.push(tab.sources ? api("/api/categories?source=" + tab.sources.join(",") + (kind ? "&kind=" + kind : "")) : Promise.resolve([]));
+    jobs.push(tab.id === "drugs" ? api("/api/genes") : Promise.resolve([]));
+    [data, cats, genes] = await Promise.all(jobs);
+  } catch (err) {
+    if (run === panelRun) panel.replaceChildren(el("div", { class: "message error" }, el("p", {}, err.message)));
+    return;
+  }
+  if (run !== panelRun) return;
+
+  const parts = [el("p", { class: "intro" }, tab.intro)];
+  if (tab.id === "drugs") parts.push(renderGenes(genes));
+  const st = state.status;
+  // the kind filter can hide every hit, and must then stay visible so it can be changed
+  const hiddenByKind = kind && st && tab.sources.some(s => st.counts[s] > 0);
+  const hasAny = data.total > 0 || state.q || state.level || state.category || hiddenByKind;
+  if (tab.sources && hasAny) {
+    const search = el("input", { type: "search", placeholder: "Hae suomeksi tai englanniksi: nimi, geeni tai rs-tunniste", "aria-label": "Haku", value: state.q });
+    let timer;
+    search.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { state.q = search.value.trim(); state.offset = 0; renderPanel().then(() => { const s = document.querySelector('.filters input[type="search"]'); if (s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }); }, 300); });
+    const level = el("select", { "aria-label": "Näytön vahvuus", onchange: e => { state.level = Number(e.target.value); state.offset = 0; renderPanel(); } },
+      tab.levels.map(([v, label]) => el("option", { value: v, selected: v === state.level }, label)));
+    const category = cats.length > 1 ? el("select", { "aria-label": "Aihepiiri", onchange: e => { state.category = e.target.value; state.offset = 0; renderPanel(); } },
+      el("option", { value: "" }, "Kaikki aihepiirit"),
+      cats.slice(0, 300).map(c => el("option", { value: c.category, selected: c.category === state.category }, (c.label || categoryName(c.category)) + " (" + num(c.count) + ")"))) : null;
+    const kinds = tab.kinds ? el("select", { "aria-label": "Tutkimusyhteyden laji", onchange: e => { state.kind = e.target.value; state.category = ""; state.offset = 0; renderPanel(); } },
+      tab.kinds.map(([v, label]) => el("option", { value: v, selected: v === state.kind }, label))) : null;
+    parts.push(el("div", { class: "filters" }, search, kinds, level, category));
+  }
+  if (tab.id === "news" && data.total) {
+    parts.push(el("div", { class: "filters" }, el("button", { class: "btn small", type: "button", onclick: async () => { try { await api("/api/seen", { method: "POST" }); } catch (err) { state.flash = { kind: "error", text: err.message }; } await refresh(); } }, "Merkitse nähdyiksi")));
+  }
+  const notCompared = st && st.file && data.total ? (tab.sources || []).filter(s => !st.sources[s].version) : [];
+  if (notCompared.length) parts.push(el("div", { class: "message warn" }, el("p", {},
+    notCompared.map(s => SOURCE_NAMES[s]).join(" ja ") + ": lähdettä ei ole vielä verrattu tähän tiedostoon, joten sen osumat puuttuvat tästä listasta.")));
+  if (!data.total) parts.push(emptyState(tab));
+  else {
+    const last = Math.min(state.offset + data.items.length, data.total);
+    parts.push(el("p", { class: "count" }, "Osumat " + num(state.offset + 1) + "–" + num(last) + " / " + num(data.total)));
+    parts.push(el("ul", { class: "hits" }, data.items.map(renderHit)));
+    if (data.total > PAGE) parts.push(el("div", { class: "pager" },
+      el("button", { class: "btn small", type: "button", disabled: state.offset === 0, onclick: () => { state.offset = Math.max(0, state.offset - PAGE); renderPanel().then(() => panel.scrollIntoView()); } }, "Edelliset"),
+      el("button", { class: "btn small", type: "button", disabled: last >= data.total, onclick: () => { state.offset += PAGE; renderPanel().then(() => panel.scrollIntoView()); } }, "Seuraavat")));
+  }
+  panel.replaceChildren(...parts.filter(Boolean));
+}
+
+// --- actions -----------------------------------------------------------------
+async function refresh() {
+  try { state.status = await api("/api/status"); }
+  catch (err) {
+    state.flash = { kind: "error", text: "Sovellukseen ei saada yhteyttä. Onko se vielä käynnissä?" };
+    renderStatus();
+    if (state.wasRunning) setTimeout(refresh, 5000);  // keep following an update that was running
+    return;
+  }
+  if (state.flash && state.flash.text.startsWith("Sovellukseen ei saada")) state.flash = null;
+  const running = state.status.update.running;
+  if (state.wasRunning && !running) {
+    const r = Object.values(state.status.update.results || {});
+    const total = k => r.reduce((a, x) => a + (x[k] || 0), 0);
+    state.flash = r.length && r.every(x => x.baseline)
+      ? { kind: "", text: "Lähteet haettu. Tämä ajo on lähtötaso, ja seuraavat päivitykset näyttävät muutokset siihen." }
+      : { kind: "", text: "Päivitys valmis: " + total("new") + " uutta, " + total("changed") + " muuttunutta ja " + total("removed") + " poistunutta osumaa." };
+    if (total("new") + total("changed") + total("removed") > 0) state.tab = "news";
+  }
+  state.wasRunning = running;
+  renderStatus(); renderTabs();
+  if (!running) await renderPanel();
+  if (running) setTimeout(refresh, 2000);
+}
+
+document.getElementById("choose").addEventListener("click", () => document.getElementById("file").click());
+document.getElementById("file").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  state.flash = { kind: "", text: "Luetaan tiedostoa " + file.name + "…" };
+  state.uploading = true;
+  renderStatus();
+  try {
+    const res = await api("/api/upload", { method: "POST", body: file });
+    state.flash = { kind: "", text: "Tiedosto luettu: " + num(res.count) + " geenimerkkiä. Paina Päivitä lähteet vertaillaksesi." };
+  } catch (err) { state.flash = { kind: "error", text: err.message + ". Aiempi tiedosto ja tulokset ovat ennallaan." }; }
+  state.uploading = false;
+  await refresh();
+});
+document.getElementById("update").addEventListener("click", async () => {
+  state.flash = null;
+  try { await api("/api/update", { method: "POST" }); state.wasRunning = true; }
+  catch (err) { state.flash = { kind: "error", text: err.message }; }
+  await refresh();
+});
+refresh();
+</script>
+</body>
+</html>

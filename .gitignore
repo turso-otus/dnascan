@@ -1,0 +1,15 @@
+# Oma DNA-datasi, tulokset ja ladatut lähdetietokannat. Älä koskaan vie näitä repoon.
+data/
+genome_*.txt
+genome_*.zip
+*.db
+*.db-shm
+*.db-wal
+*.part
+
+__pycache__/
+*.pyc
+.DS_Store
+
+# Omat suunnittelumuistiinpanot: voivat viitata omalla datalla tehtyihin ajoihin.
+docs/superpowers/

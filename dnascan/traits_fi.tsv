@@ -1,0 +1,1138 @@
+# Suomenkieliset nimet GWAS Catalogin ja ClinPGx:n yleisimmille ominaisuuksille ja tiloille.
+# Muoto: englanninkielinen termi <sarkain> suomennos <sarkain> lab|trait. Yleisimmät ensin.
+# Suomennokset on tehnyt Claude julkisesta sanastosta. Lääketieteen ammattilainen ei ole tarkistanut niitä.
+body height	pituus	trait
+triglyceride measurement	triglyseridit	lab
+high density lipoprotein cholesterol measurement	HDL-kolesteroli	lab
+body mass index	painoindeksi (BMI)	trait
+fatty acid amount	rasvahappojen pitoisuus	lab
+low density lipoprotein cholesterol measurement	LDL-kolesteroli	lab
+blood protein amount	veren proteiinipitoisuus	lab
+sleep duration trait	unen kesto	trait
+hematological measurement	verenkuvan mittaus	lab
+platelet count	verihiutaleiden määrä	lab
+bone tissue density	luuntiheys	trait
+protein measurement	proteiinin mittaus	lab
+systolic blood pressure	systolinen verenpaine	trait
+total cholesterol measurement	kokonaiskolesteroli	lab
+erythrocyte volume	punasolujen keskitilavuus (MCV)	lab
+blood VLDL cholesterol amount	VLDL-kolesteroli	lab
+type 2 diabetes mellitus	tyypin 2 diabetes	trait
+diastolic blood pressure	diastolinen verenpaine	trait
+BMI-adjusted waist-hip ratio	painoindeksillä vakioitu vyötärö-lantiosuhde	trait
+serum creatinine amount	seerumin kreatiniini	lab
+glomerular filtration rate	munuaisten suodatusnopeus (GFR)	lab
+eosinophil count	eosinofiilien määrä	lab
+amount of metabolite in blood	veren aineenvaihduntatuotteen pitoisuus	lab
+body weight	paino	trait
+monocyte count	monosyyttien määrä	lab
+erythrocyte count	punasolujen määrä	lab
+gut microbiome measurement	suoliston mikrobiston mittaus	lab
+mean corpuscular hemoglobin	punasolujen keskimääräinen hemoglobiinimassa (MCH)	lab
+platelet volume	verihiutaleiden keskitilavuus (MPV)	lab
+BMI-adjusted waist circumference	painoindeksillä vakioitu vyötärönympärys	trait
+leukocyte quantity	valkosolujen määrä	lab
+electrocardiography	sydänfilmi (EKG)	trait
+endometriosis	endometrioosi	trait
+hemoglobin measurement	hemoglobiini	lab
+sex hormone-binding globulin measurement	SHBG (sukupuolihormoneja sitova globuliini)	lab
+free cholesterol measurement	vapaa kolesteroli	lab
+lymphocyte count	lymfosyyttien määrä	lab
+heel bone mineral density	kantaluun mineraalitiheys	trait
+Red cell distribution width	punasolujen kokojakauma (RDW)	lab
+educational attainment	koulutustaso	trait
+neutrophil count	neutrofiilien määrä	lab
+smoking initiation	tupakoinnin aloittaminen	trait
+Alzheimer disease	Alzheimerin tauti	trait
+self reported educational attainment	itse ilmoitettu koulutustaso	trait
+reticulocyte count	retikulosyyttien määrä	lab
+BMI-adjusted hip circumference	painoindeksillä vakioitu lantionympärys	trait
+hematocrit	hematokriitti	lab
+urate measurement	uraatti (virtsahappo)	lab
+HbA1c measurement	HbA1c (pitkäaikaisverensokeri)	lab
+neuroimaging measurement	aivokuvantamisen mittaus	trait
+insomnia	unettomuus	trait
+aspartate aminotransferase measurement	ASAT (aspartaattiaminotransferaasi)	lab
+intelligence	älykkyys	trait
+metabolic syndrome	metabolinen oireyhtymä	trait
+mean corpuscular hemoglobin concentration	punasolujen keskimääräinen hemoglobiinipitoisuus (MCHC)	lab
+serum gamma-glutamyl transferase measurement	seerumin glutamyylitransferaasi (GT)	lab
+serum alanine aminotransferase amount	seerumin ALAT (alaniiniaminotransferaasi)	lab
+schizophrenia	skitsofrenia	trait
+omega-3 polyunsaturated fatty acid measurement	omega-3-rasvahapot	lab
+testosterone measurement	testosteroni	lab
+C-reactive protein measurement	CRP (C-reaktiivinen proteiini)	lab
+alcohol consumption characteristic	alkoholinkulutus	trait
+forced expiratory volume	uloshengityksen sekuntikapasiteetti (FEV)	trait
+hypothyroidism	kilpirauhasen vajaatoiminta	trait
+pulse pressure measurement	pulssipaine	trait
+systemic lupus erythematosus	SLE (punahukka)	trait
+polyunsaturated fatty acid measurement	monityydyttymättömät rasvahapot	lab
+atrial fibrillation	eteisvärinä	trait
+health trait	terveyteen liittyvä ominaisuus	trait
+linoleic acid measurement	linolihappo	lab
+brain attribute	aivojen ominaisuus	trait
+omega-6 polyunsaturated fatty acid measurement	omega-6-rasvahapot	lab
+neutrophil-to-lymphocyte ratio	neutrofiilien ja lymfosyyttien suhde	lab
+body shape measurement	kehon muodon mittaus	trait
+cerebral cortex area attribute	aivokuoren pinta-ala	trait
+major depressive disorder	masennus (vakava masennustila)	trait
+coronary artery disorder	sepelvaltimotauti	trait
+alkaline phosphatase measurement	alkalinen fosfataasi (AFOS)	lab
+white matter microstructure measurement	aivojen valkean aineen mikrorakenne	trait
+polyunsaturated fatty acids to monounsaturated fatty acids ratio	moni- ja kertatyydyttymättömien rasvahappojen suhde	lab
+rheumatoid arthritis	nivelreuma	trait
+family history of Alzheimer’s disease	Alzheimerin tauti suvussa	trait
+mathematical ability	matemaattiset kyvyt	trait
+reticulocyte amount	retikulosyyttien määrä	lab
+FEV/FVC ratio	FEV/FVC-suhde (keuhkojen toimintakoe)	trait
+asthma	astma	trait
+smoking status measurement	tupakointistatus	trait
+heart rate	syke	trait
+sexual dimorphism measurement	sukupuolten väliset erot (sukupuolidimorfismi)	trait
+serum albumin amount	seerumin albumiini	lab
+glucose measurement	glukoosi (verensokeri)	lab
+neuroticism measurement	neuroottisuus	trait
+body fat percentage	rasvaprosentti	trait
+bilirubin measurement	bilirubiini	lab
+degree of unsaturation measurement	rasvahappojen tyydyttymättömyysaste	lab
+saturated fatty acids measurement	tyydyttyneet rasvahapot	lab
+amount of metabolite in blood serum	seerumin aineenvaihduntatuotteen pitoisuus	lab
+Inguinal hernia	nivustyrä	trait
+apolipoprotein A 1 measurement	apolipoproteiini A1	lab
+docosahexaenoic acid measurement	DHA (dokosaheksaeenihappo)	lab
+polyunsaturated fatty acids to total fatty acids percentage	monityydyttymättömien rasvahappojen osuus rasvahapoista	lab
+lipid measurement	lipidien (rasva-aineiden) mittaus	lab
+socioeconomic status	sosioekonominen asema	trait
+platelet crit	verihiutaleiden tilavuusosuus (trombokriitti)	lab
+prostate carcinoma	eturauhassyöpä (karsinooma)	trait
+osteoarthritis	nivelrikko	trait
+refractive error	silmän taittovirhe	trait
+memory performance	muistin suorituskyky	trait
+brain volume	aivojen tilavuus	trait
+cortical thickness	aivokuoren paksuus	trait
+vital capacity	keuhkojen vitaalikapasiteetti	trait
+breastfeeding duration	imetyksen kesto	trait
+platelet component distribution width	verihiutaleiden kokojakauma (PDW)	lab
+allergen exposure measurement	allergeenialtistuksen mittaus	trait
+cognitive function measurement	kognitiivinen toimintakyky	trait
+attention deficit-hyperactivity disorder	ADHD (aktiivisuuden ja tarkkaavuuden häiriö)	trait
+cystatin C measurement	kystatiini C	lab
+psoriasis	psoriaasi	trait
+blood urea nitrogen amount	veren ureatyppi (urea)	lab
+apolipoprotein B measurement	apolipoproteiini B	lab
+appendicular lean mass	raajojen rasvaton massa	trait
+monocyte percentage of leukocytes	monosyyttien osuus valkosoluista	lab
+hypertensive disorder	kohonnut verenpaine (verenpainetauti)	trait
+docosahexaenoic acid to total fatty acids percentage	DHA:n osuus rasvahapoista	lab
+eosinophil percentage of leukocytes	eosinofiilien osuus valkosoluista	lab
+chromosome	kromosomi	trait
+telomeric region length	telomeerien pituus	trait
+mean reticulocyte volume	retikulosyyttien keskitilavuus	lab
+lean body mass	kehon rasvaton massa	trait
+basophil count	basofiilien määrä	lab
+calcium measurement	kalsium	lab
+COVID-19	COVID-19 (koronavirustauti)	trait
+waist-hip ratio	vyötärö-lantiosuhde	trait
+prostate specific antigen amount	PSA (eturauhasen spesifinen antigeeni)	lab
+IGF-1 measurement	IGF-1 (insuliininkaltainen kasvutekijä 1)	lab
+lymphocyte percentage of leukocytes	lymfosyyttien osuus valkosoluista	lab
+metabolite measurement	aineenvaihduntatuotteen mittaus	lab
+amount of cystatin-C (human) in blood	veren kystatiini C	lab
+open-angle glaucoma	avokulmaglaukooma	trait
+total blood protein measurement	veren kokonaisproteiini	lab
+neutrophil percentage of leukocytes	neutrofiilien osuus valkosoluista	lab
+gout	kihti	trait
+breast carcinoma	rintasyöpä (karsinooma)	trait
+chronotype measurement	kronotyyppi (aamu- tai iltavirkkuus)	trait
+diabetes mellitus	diabetes	trait
+esterified cholesterol measurement	esteröitynyt kolesteroli	lab
+inflammatory bowel disease	tulehduksellinen suolistosairaus (IBD)	trait
+colorectal cancer	paksu- ja peräsuolisyöpä	trait
+fat pad mass	rasvakudoksen massa	trait
+brain connectivity attribute	aivojen hermoyhteydet (konnektiivisuus)	trait
+acute myeloid leukemia	akuutti myelooinen leukemia (AML)	trait
+birth weight	syntymäpaino	trait
+obesity disorder	lihavuus	trait
+uterine corpus leiomyoma	kohdun lihaskasvain (myooma)	trait
+myeloid leukocyte count	myelooisten valkosolujen määrä	lab
+non-high density lipoprotein cholesterol measurement	non-HDL-kolesteroli	lab
+anthropometric measurement	antropometrinen mittaus (kehon mitat)	trait
+diet measurement	ruokavalion mittaus	trait
+chylomicron amount	kylomikronien pitoisuus	lab
+substance-related disorder	päihdehäiriö	trait
+eye measurement	silmän mittaus	trait
+autism spectrum disorder	autismikirjon häiriö	trait
+amygdala volume	mantelitumakkeen tilavuus	trait
+Abnormality of the skeletal system	luuston poikkeavuus	trait
+chronic obstructive pulmonary disease	keuhkoahtaumatauti (COPD)	trait
+blood glucose amount	verensokeri (veren glukoosi)	lab
+risk-taking behaviour	riskinottokäyttäytyminen	trait
+taste liking measurement	makumieltymys	trait
+hip circumference	lantionympärys	trait
+basophil measurement	basofiilit	lab
+balding measurement	kaljuuntuminen	trait
+multiple sclerosis	MS-tauti	trait
+memory impairment	muistin heikentyminen	trait
+red blood cell density	punasolujen tiheys	lab
+amount of vitamin D	D-vitamiini	lab
+amount of Thyroid stimulating hormone	TSH (kilpirauhasta stimuloiva hormoni)	lab
+Crohn disease	Crohnin tauti	trait
+waist circumference	vyötärönympärys	trait
+type 1 diabetes mellitus	tyypin 1 diabetes	trait
+physical activity measurement	fyysisen aktiivisuuden mittaus	trait
+saturated fatty acids to total fatty acids percentage	tyydyttyneiden rasvahappojen osuus rasvahapoista	lab
+aortic stenosis	aorttaläpän ahtauma	trait
+alcohol drinking	alkoholin juominen	trait
+depressive symptom measurement	masennusoireiden mittaus	trait
+intraocular pressure measurement	silmänpaine	trait
+cup-to-disc ratio measurement	näköhermonpään kuopan ja papillan suhde (C/D-suhde)	trait
+complex trait	monitekijäinen ominaisuus	trait
+aging	ikääntyminen	trait
+adolescent idiopathic scoliosis	nuoruusiän idiopaattinen skolioosi	trait
+lipoprotein measurement	lipoproteiinien mittaus	lab
+venous thromboembolism	laskimotromboembolia (laskimotukos tai keuhkoembolia)	trait
+uric acid measurement	virtsahappo	lab
+bipolar disorder	kaksisuuntainen mielialahäiriö	trait
+prostate cancer	eturauhassyöpä	trait
+ulcerative colitis	haavainen paksusuolitulehdus (colitis ulcerosa)	trait
+wellbeing measurement	hyvinvoinnin mittaus	trait
+mean arterial pressure	keskiverenpaine	trait
+amount of serum globulin type protein	seerumin globuliinit	lab
+hip	lonkka	trait
+heart failure	sydämen vajaatoiminta	trait
+grip strength measurement	puristusvoima	trait
+triglyceride:HDL cholesterol ratio	triglyseridien ja HDL-kolesterolin suhde	lab
+cigarettes per day measurement	savukkeiden määrä päivässä	trait
+amount of iron in brain	aivojen rautapitoisuus	trait
+strand of hair color	hiusten väri	trait
+atopic eczema	atooppinen ihottuma	trait
+knee	polvi	trait
+facial morphology trait	kasvojen muodon ominaisuus	trait
+environmental exposure measurement	ympäristöaltistuksen mittaus	trait
+glaucoma	glaukooma (silmänpainetauti)	trait
+mitochondrial DNA measurement	mitokondrio-DNA:n mittaus	trait
+basal cell carcinoma	tyvisolusyöpä (basaliooma)	trait
+myocardial infarction	sydäninfarkti	trait
+response to bronchodilator	vaste keuhkoputkia avaavaan lääkkeeseen	trait
+QT interval	QT-aika (EKG)	trait
+smoking behavior	tupakointikäyttäytyminen	trait
+migraine disorder	migreeni	trait
+essential hypertension	essentiaalinen verenpainetauti	trait
+lipoprotein A measurement	lipoproteiini(a) eli Lp(a)	lab
+platelet quantity	verihiutaleiden määrä	lab
+neurofibrillary tangles measurement	neurofibrillikimppujen määrä (aivot)	trait
+age at menarche	kuukautisten alkamisikä	trait
+potassium measurement	kalium	lab
+pain measurement	kivun mittaus	trait
+size	koko	trait
+HDL particle size	HDL-hiukkasten koko	lab
+substance abuse	päihteiden väärinkäyttö	trait
+social inhibition characteristic	sosiaalinen estyneisyys	trait
+neutrophil measurement	neutrofiilit	lab
+autoimmune thyroid disease	kilpirauhasen autoimmuunisairaus	trait
+whole body water mass	koko kehon vesimassa	trait
+hair color	hiusten väri	trait
+aortic measurement	aortan mittaus	trait
+corpus callosum volume	aivokurkiaisen tilavuus	trait
+age-related macular degeneration	silmänpohjan ikärappeuma	trait
+Hashimoto thyroiditis	Hashimoton tyreoidiitti	trait
+Parkinson disease	Parkinsonin tauti	trait
+breast cancer	rintasyöpä	trait
+Myopia	likinäköisyys	trait
+glycine measurement	glysiini	lab
+sodium measurement	natrium	lab
+white matter integrity	aivojen valkean aineen eheys	trait
+cardiovascular disorder	sydän- ja verisuonisairaus	trait
+restless legs syndrome	levottomat jalat -oireyhtymä	trait
+peak expiratory flow	uloshengityksen huippuvirtaus (PEF)	trait
+erythrocyte attribute	punasolujen ominaisuus	lab
+glycoprotein measurement	glykoproteiinien mittaus	lab
+diverticular disease	paksusuolen umpipussitauti (divertikuloosi)	trait
+circulating fibrinogen amount	fibrinogeeni (veressä)	lab
+Eczematoid dermatitis	ekseema (ihottuma)	trait
+body fat distribution	kehon rasvan jakautuminen	trait
+myocardial ischemia	sydänlihaksen hapenpuute (iskemia)	trait
+Drugs used in diabetes use measurement	diabeteslääkkeiden käyttö	trait
+skin pigmentation	ihon pigmentaatio	trait
+body composition measurement	kehonkoostumuksen mittaus	trait
+cardiovascular measurement	sydän- ja verisuonimittaus	trait
+Abnormality of refraction	silmän taittovika	trait
+serum IgG glycosylation measurement	seerumin IgG:n glykosylaatio	lab
+polygenic risk score	polygeeninen riskisumma	trait
+age at onset	alkamisikä	trait
+PR interval	PR-aika (EKG)	trait
+household income	kotitalouden tulot	trait
+irritable bowel syndrome	ärtyvän suolen oireyhtymä (IBS)	trait
+smoking cessation	tupakoinnin lopettaminen	trait
+amount of chloride	kloridi	lab
+insomnia measurement	unettomuuden mittaus	trait
+blood sodium bicarbonate amount	veren bikarbonaatti	lab
+Anxiety	ahdistuneisuus	trait
+basophil percentage of leukocytes	basofiilien osuus valkosoluista	lab
+25-hydroxyvitamin D3 measurement	D-vitamiini (25-hydroksi-D3-vitamiini)	lab
+DNA methylation	DNA:n metylaatio	trait
+VLDL particle size	VLDL-hiukkasten koko	lab
+body surface area	kehon pinta-ala	trait
+hyperuricemia	hyperurikemia (kohonnut virtsahappo)	trait
+childhood onset asthma	lapsuudessa alkanut astma	trait
+choline measurement	koliini	lab
+streptococcus seropositivity	streptokokkivasta-aineet (seropositiivisuus)	lab
+frailty measurement	hauraus-raihnausoireyhtymän mittaus	trait
+lymphocyte amount	lymfosyyttien määrä	lab
+glutamine measurement	glutamiini	lab
+central corneal thickness	sarveiskalvon keskipaksuus	trait
+post-traumatic stress disorder	traumaperäinen stressihäiriö (PTSD)	trait
+retinal layer thickness	verkkokalvon kerrosten paksuus	trait
+metabolic dysfunction-associated steatotic liver disease	aineenvaihduntaan liittyvä rasvamaksatauti (MASLD)	trait
+metabolic disease	aineenvaihduntasairaus	trait
+QRS duration	QRS-kompleksin kesto (EKG)	trait
+dementia	dementia (muistisairaus)	trait
+hemoglobin A1 measurement	hemoglobiini A1	lab
+urinary metabolite measurement	virtsan aineenvaihduntatuotteen mittaus	lab
+ankylosing spondylitis	selkärankareuma	trait
+ascending aorta diameter	nousevan aortan läpimitta	trait
+alanine measurement	alaniini	lab
+reaction time measurement	reaktioaika	trait
+Agents acting on the renin-angiotensin system use measurement	reniini-angiotensiinijärjestelmän lääkkeiden käyttö	trait
+lifestyle measurement	elintapojen mittaus	trait
+alcohol use disorder measurement	alkoholin käyttöhäiriön mittaus	trait
+age at menopause	menopaussi-ikä (kuukautisten loppumisikä)	trait
+allergic disease	allerginen sairaus	trait
+hip geometry	lonkan rakenne (geometria)	trait
+cutaneous melanoma	ihomelanooma	trait
+base metabolic rate measurement	perusaineenvaihdunta	trait
+Umbilical hernia	napatyrä	trait
+staphylococcus seropositivity	stafylokokkivasta-aineet (seropositiivisuus)	lab
+Antihypertensive use measurement	verenpainelääkkeiden käyttö	trait
+alopecia	hiustenlähtö (alopesia)	trait
+tobacco smoke exposure measurement	tupakansavulle altistuminen	trait
+anorexia nervosa	laihuushäiriö (anoreksia)	trait
+Hypercholesterolemia	hyperkolesterolemia (korkea kolesteroli)	trait
+platelet-to-lymphocyte ratio	verihiutaleiden ja lymfosyyttien suhde	lab
+lung cancer	keuhkosyöpä	trait
+total cortical area measurement	aivokuoren kokonaispinta-ala	trait
+free androgen index	vapaan androgeenin indeksi (FAI)	lab
+serum urea amount	seerumin urea	lab
+remnant cholesterol measurement	jäännöskolesteroli (remnanttikolesteroli)	lab
+age at first sexual intercourse measurement	ikä ensimmäisen yhdynnän aikaan	trait
+lymphocyte:monocyte ratio	lymfosyyttien ja monosyyttien suhde	lab
+gastroesophageal reflux disease	ruokatorven refluksitauti	trait
+angina pectoris	rasitusrintakipu (angina pectoris)	trait
+skin cancer	ihosyöpä	trait
+allergic rhinitis	allerginen nuha	trait
+visceral adipose tissue quantity	sisäelinrasvan määrä (viskeraalirasva)	trait
+phosphate measurement	fosfaatti	trait
+cleft lip	huulihalkio	trait
+abdominal adipose tissue measurement	vatsan alueen rasvakudos	trait
+respiratory system disorder	hengityselinsairaus	trait
+creatine kinase measurement	kreatiinikinaasi (CK)	lab
+von Willebrand factor characteristic	von Willebrand -tekijä	lab
+thyroid gland disorder	kilpirauhassairaus	trait
+microbiome measurement	mikrobiston mittaus	lab
+self-reported	itse ilmoitettu	trait
+sclerosing cholangitis	sklerosoiva kolangiitti	trait
+severe acute respiratory syndrome	SARS (vakava äkillinen hengitystieoireyhtymä)	trait
+Varicose veins	suonikohjut	trait
+executive function measurement	toiminnanohjaus	trait
+comparative body size at age 10	suhteellinen kehon koko 10-vuotiaana	trait
+cerebrospinal fluid composition attribute	aivo-selkäydinnesteen koostumus	lab
+urea measurement	urea	lab
+HDL cholesterol change measurement	HDL-kolesterolin muutos	lab
+Graves disease	Basedowin tauti (Gravesin tauti)	trait
+tyrosine measurement	tyrosiini	lab
+diabetes mellitus biomarker	diabeteksen biomarkkeri	lab
+cerebellar volume measurement	pikkuaivojen tilavuus	trait
+income	tulot	trait
+hippocampal volume	hippokampuksen tilavuus	trait
+amount of alpha-fetoprotein	alfafetoproteiini (AFP)	lab
+brain physiology trait	aivojen fysiologinen ominaisuus	trait
+smoking behavior trait	tupakointikäyttäytymisen ominaisuus	trait
+pyruvate measurement	pyruvaatti	lab
+atrial flutter	eteislepatus	trait
+nicotine dependence	nikotiiniriippuvuus	trait
+presbycusis	ikäkuulo	trait
+amino acid measurement	aminohappojen mittaus	lab
+nephrolithiasis	munuaiskivitauti	trait
+cataract	kaihi (harmaakaihi)	trait
+facial morphology	kasvojen muoto	trait
+mitochondrial measurement	mitokondrioiden mittaus	trait
+heart morphology trait	sydämen rakenteen ominaisuus	trait
+chronic kidney disease	krooninen munuaistauti	trait
+urinary bladder cancer	virtsarakon syöpä	trait
+JT interval	JT-aika (EKG)	trait
+factor VII measurement	hyytymistekijä VII	lab
+alcohol dependence measurement	alkoholiriippuvuuden mittaus	trait
+Thyroid preparation use measurement	kilpirauhaslääkkeiden käyttö	trait
+stress-related disorder	stressiin liittyvä häiriö	trait
+coffee consumption measurement	kahvinjuonti	trait
+cholelithiasis	sappikivitauti	trait
+lung adenocarcinoma	keuhkojen adenokarsinooma	trait
+delivery measurement	synnytykseen liittyvä mittaus	trait
+citrate measurement	sitraatti	lab
+primary biliary cholangitis	primaarinen biliaarinen kolangiitti (PBC)	trait
+Dupuytren Contracture	Dupuytrenin kontraktuura	trait
+Calcium channel blocker use measurement	kalsiumkanavan salpaajien käyttö	trait
+nodular goiter	kyhmystruuma	trait
+abdominal aortic aneurysm	vatsa-aortan aneurysma (pullistuma)	trait
+skin disorder	ihosairaus	trait
+cancer	syöpä	trait
+hypertrophic cardiomyopathy	hypertrofinen kardiomyopatia	trait
+Ischemic stroke	aivoinfarkti (iskeeminen aivohalvaus)	trait
+Headache	päänsärky	trait
+lung carcinoma	keuhkosyöpä (karsinooma)	trait
+immunoglobulin	immunoglobuliini (vasta-aine)	lab
+magnetic resonance imaging of the heart	sydämen magneettikuvaus	trait
+gestational diabetes	raskausdiabetes	trait
+blood phosphate measurement	veren fosfaatti	lab
+aspartate aminotransferase to alanine aminotransferase ratio	ASAT/ALAT-suhde	lab
+hearing loss disorder	kuulonalenema (huonokuuloisuus)	trait
+celiac disease	keliakia	trait
+HMG CoA reductase inhibitor use measurement	statiinien käyttö	trait
+urinary albumin to creatinine ratio	virtsan albumiini-kreatiniinisuhde	lab
+granulocyte percentage of myeloid white cells	granulosyyttien osuus myelooisista valkosoluista	lab
+sarcoidosis	sarkoidoosi	trait
+rheumatoid factor seropositivity measurement	reumatekijän seropositiivisuus	lab
+valine measurement	valiini	lab
+viral load	virusmäärä	lab
+factor VIII measurement	hyytymistekijä VIII	lab
+carotid artery thickness	kaulavaltimon seinämän paksuus	trait
+fibromyalgia	fibromyalgia	trait
+LDL particle size	LDL-hiukkasten koko	lab
+magnesium measurement	magnesium	lab
+sex interaction measurement	sukupuolen yhdysvaikutuksen mittaus	trait
+mean fractional anisotropy measurement	keskimääräinen fraktionaalinen anisotropia (aivokuvaus)	trait
+prothrombin time measurement	protrombiiniaika (veren hyytymiskoe)	lab
+head size trait	pään koko	trait
+blood immunoglobulin amount	veren immunoglobuliinit	lab
+anxiety measurement	ahdistuneisuuden mittaus	trait
+thyroid gland carcinoma	kilpirauhassyöpä (karsinooma)	trait
+obsessive-compulsive disorder	pakko-oireinen häiriö (OCD)	trait
+white matter hyperintensity measurement	aivojen valkean aineen hyperintensiteetit	trait
+carnitine measurement	karnitiini	lab
+spine bone mineral density	selkärangan luun mineraalitiheys	trait
+atopic asthma	atooppinen astma	trait
+parental genotype effect measurement	vanhemman genotyypin vaikutus	trait
+nose morphology trait	nenän muoto	trait
+dental caries	hammaskaries (hampaiden reikiintyminen)	trait
+health study participation	terveystutkimukseen osallistuminen	trait
+coronary atherosclerosis	sepelvaltimoiden ateroskleroosi	trait
+granulocyte count	granulosyyttien määrä	lab
+cognitive domain measurement	kognitiivisen osa-alueen mittaus	trait
+Diuretic use measurement	diureettien (nesteenpoistolääkkeiden) käyttö	trait
+familial hyperlipidemia	perinnöllinen hyperlipidemia	trait
+chromosomal aberration	kromosomipoikkeavuus	trait
+puberty onset measurement	murrosiän alkaminen	trait
+stroke disorder	aivohalvaus	trait
+retinal vasculature measurement	verkkokalvon verisuonisto	trait
+eosinophil percentage of granulocytes	eosinofiilien osuus granulosyyteistä	lab
+left ventricular systolic function measurement	vasemman kammion systolinen toiminta	trait
+antihyperlipidemic drug use measurement	rasva-arvoja alentavien lääkkeiden käyttö	trait
+mood disorder	mielialahäiriö	trait
+histidine measurement	histidiini	lab
+allergic sensitization measurement	allerginen herkistyminen	trait
+osteoporosis	osteoporoosi	trait
+sexual activity behaviour attribute	seksuaalinen aktiivisuus	trait
+primary angle-closure glaucoma	primaarinen sulkukulmaglaukooma (ahdaskulmaglaukooma)	trait
+insulin measurement	insuliini	lab
+brain age measurement	aivojen iän mittaus	trait
+Tourette syndrome	Touretten oireyhtymä	trait
+anti-citrullinated protein antibody seropositivity	sitrulliinivasta-aineiden seropositiivisuus (ACPA)	lab
+Pain	kipu	trait
+inflammatory biomarker measurement	tulehdusmerkkiaineen mittaus	lab
+factor XI measurement	hyytymistekijä XI	lab
+neutrophil percentage of granulocytes	neutrofiilien osuus granulosyyteistä	lab
+femoral neck bone mineral density	reisiluun kaulan mineraalitiheys	trait
+amount of thyroxine	tyroksiini (T4)	lab
+age at assessment	ikä arviointihetkellä	trait
+adult onset asthma	aikuisiällä alkanut astma	trait
+total hip arthroplasty	lonkan tekonivelleikkaus	trait
+social risk factor	sosiaalinen riskitekijä	trait
+color vision disorder	värinäön häiriö	trait
+ovarian carcinoma	munasarjasyöpä (karsinooma)	trait
+clonal hematopoiesis	klonaalinen hematopoieesi	trait
+eye color	silmien väri	trait
+hyperlipidemia	hyperlipidemia (kohonneet veren rasva-arvot)	trait
+genotoxic compound exposure measurement	genotoksiselle yhdisteelle altistumisen mittaus	trait
+omega-6:omega-3 polyunsaturated fatty acid ratio	omega-6- ja omega-3-rasvahappojen suhde	lab
+biological sex	biologinen sukupuoli	trait
+peptic ulcer disease	ulkustauti (maha- tai pohjukaissuolihaava)	trait
+eosinophil measurement	eosinofiilit	lab
+B-cell chronic lymphocytic leukemia	B-soluinen krooninen lymfaattinen leukemia (KLL)	trait
+autoimmune disease	autoimmuunisairaus	trait
+fetal hemoglobin measurement	sikiöhemoglobiini (HbF)	lab
+Alzheimer's disease biomarker measurement	Alzheimerin taudin biomarkkerin mittaus	lab
+leucine measurement	leusiini	lab
+gluteofemoral adipose tissue measurement	pakaroiden ja reisien rasvakudos	trait
+narcolepsy	narkolepsia	trait
+gallstones	sappikivet	trait
+optic disc size trait	näköhermonpään (papillan) koko	trait
+glucose tolerance test	sokerirasituskoe	lab
+systemic sclerosis	systeeminen skleroosi (skleroderma)	trait
+left ventricular function	vasemman kammion toiminta	trait
+left ventricular structural measurement	vasemman kammion rakenteen mittaus	trait
+snoring measurement	kuorsaus	trait
+Cleft palate	suulakihalkio	trait
+left ventricular diastolic function measurement	vasemman kammion diastolinen toiminta	trait
+cannabis dependence	kannabisriippuvuus	trait
+multisite chronic pain	monipaikkainen krooninen kipu	trait
+macula attribute	makulan (tarkan näön alueen) ominaisuus	trait
+urolithiasis	virtsakivitauti	trait
+Beta blocking agent use measurement	beetasalpaajien käyttö	trait
+plasma cell myeloma	myelooma (plasmasolusyöpä)	trait
+squamous cell lung carcinoma	keuhkojen levyepiteelisyöpä	trait
+liver fat measurement	maksan rasvapitoisuus	trait
+hypogonadism	hypogonadismi (sukurauhasten vajaatoiminta)	trait
+QRS-T angle	QRS-T-kulma (EKG)	trait
+mosquito bite reaction itch intensity measurement	hyttysenpiston kutinan voimakkuus	trait
+IgA glomerulonephritis	IgA-nefropatia (IgA-glomerulonefriitti)	trait
+apolipoprotein B to apolipoprotein A1 ratio	apolipoproteiini B:n ja A1:n suhde	lab
+family history	suvun sairaushistoria	trait
+ventricular septal defect	kammioväliseinäaukko (VSD)	trait
+vitiligo	valkopälvi (vitiligo)	trait
+right ventricular systolic volume measurement	oikean kammion systolinen tilavuus	trait
+melanoma	melanooma	trait
+corneal topography	sarveiskalvon topografia	trait
+hemorrhoid	peräpukamat	trait
+renal cell carcinoma	munuaissyöpä (munuaissolukarsinooma)	trait
+parental longevity	vanhempien pitkäikäisyys	trait
+descending aorta diameter	laskevan aortan läpimitta	trait
+overnutrition	liikaravitsemus	trait
+benign prostatic hyperplasia	eturauhasen hyvänlaatuinen liikakasvu	trait
+arthropathy	nivelsairaus	trait
+actinic keratosis	aurinkokeratoosi	trait
+diabetic neuropathy	diabeettinen neuropatia (hermovaurio)	trait
+crystal arthropathy	kiteiden aiheuttama nivelsairaus (kideartropatia)	trait
+QRS complex	QRS-kompleksi (EKG)	trait
+chronic rhinosinusitis	krooninen nenän ja sivuonteloiden tulehdus	trait
+non-melanoma skin carcinoma	ihosyöpä, muu kuin melanooma	trait
+worry measurement	huolestuneisuuden mittaus	trait
+hepatocellular carcinoma	maksasolusyöpä	trait
+orofacial cleft	huuli-suulakihalkio	trait
+diabetic retinopathy	diabeettinen retinopatia (verkkokalvosairaus)	trait
+Epstein-Barr virus seropositivity	Epstein-Barrin viruksen vasta-aineet (seropositiivisuus)	lab
+physical activity	fyysinen aktiivisuus (liikunta)	trait
+skin neoplasm	ihokasvain	trait
+social deprivation	sosiaalinen huono-osaisuus	trait
+B-cell acute lymphoblastic leukemia	B-soluinen akuutti lymfoblastileukemia (ALL)	trait
+mood instability measurement	mielialan epävakaus	trait
+androgenetic alopecia	androgeneettinen hiustenlähtö	trait
+serum iron amount	seerumin rauta	lab
+brain aneurysm	aivovaltimon pullistuma (aneurysma)	trait
+idiopathic pulmonary fibrosis	idiopaattinen keuhkofibroosi	trait
+Back pain	selkäkipu	trait
+3-hydroxybutyrate measurement	3-hydroksibutyraatti (ketoaine)	lab
+total joint arthroplasty	tekonivelleikkaus	trait
+complement C4 measurement	komplementti C4	lab
+anxiety disorder	ahdistuneisuushäiriö	trait
+mosquito bite reaction size measurement	hyttysenpiston reaktion koko	trait
+aging rate	ikääntymisnopeus	trait
+age at first birth measurement	ikä ensimmäisen lapsen syntyessä	trait
+exocrine pancreatic carcinoma	haiman eksokriininen syöpä (haimasyöpä)	trait
+trait in response to thiazide	vaste tiatsidilääkitykseen	trait
+amount of alkaline phosphatase	alkalinen fosfataasi (AFOS)	lab
+tonsillectomy risk measurement	nielurisaleikkauksen riski	trait
+tea consumption measurement	teenjuonti	trait
+acne	akne	trait
+photoreceptor cell layer thickness measurement	verkkokalvon valoaistinsolukerroksen paksuus	trait
+estradiol measurement	estradioli	lab
+isoleucine measurement	isoleusiini	lab
+endometrial cancer	kohdun limakalvon syöpä (kohdunrungon syöpä)	trait
+peripheral arterial disease	ääreisvaltimotauti	trait
+psoriasis vulgaris	läiskäpsoriaasi (psoriasis vulgaris)	trait
+phenylalanine measurement	fenyylialaniini	lab
+heart rate response to recovery post exercise	sykkeen palautuminen rasituksen jälkeen	trait
+gastric cancer	mahasyöpä	trait
+diabetic eye disease	diabeettinen silmäsairaus	trait
+daytime rest measurement	päiväaikaisen levon mittaus	trait
+fetal genotype effect measurement	sikiön genotyypin vaikutus	trait
+body height at birth	syntymäpituus	trait
+renal carcinoma	munuaissyöpä (karsinooma)	trait
+senile cataract	ikääntymiseen liittyvä kaihi	trait
+squamous cell carcinoma	levyepiteelisyöpä (okasolusyöpä)	trait
+Barrett esophagus	Barrettin ruokatorvi	trait
+Inhalant adrenergic use measurement	inhaloitavien adrenergisten lääkkeiden käyttö	trait
+opioid use disorder	opioidien käyttöhäiriö	trait
+blood insulin amount	veren insuliini	lab
+liver fibrosis measurement	maksafibroosin mittaus	trait
+monocyte measurement	monosyytit	lab
+animal allergen seropositivity	eläinallergeenien vasta-aineet (seropositiivisuus)	lab
+ferritin measurement	ferritiini	lab
+Hodgkins lymphoma	Hodgkinin lymfooma	trait
+suntan	rusketus	trait
+albuminuria	albuminuria (albumiinia virtsassa)	trait
+bone disorder	luusairaus	trait
+immature platelet measurement	epäkypsät verihiutaleet	lab
+creatinine clearance measurement	kreatiniinipuhdistuma	lab
+deep vein thrombosis	syvä laskimotukos	trait
+optic cup area	näköhermonpään kuopan pinta-ala	trait
+glioma	gliooma	trait
+estrogen-receptor negative breast cancer	estrogeenireseptorinegatiivinen rintasyöpä	trait
+nevus count	luomien määrä	trait
+Decreased circulating HDL-C concentration	matala HDL-kolesteroli	trait
+oral microbiome measurement	suun mikrobiston mittaus	lab
+mosaic loss of chromosome Y measurement	Y-kromosomin mosaiikkinen kato	trait
+thyroid cancer	kilpirauhassyöpä	trait
+cardiac arrhythmia	sydämen rytmihäiriö	trait
+liver disorder	maksasairaus	trait
+heart rate variability measurement	sykevälivaihtelu	trait
+serum IgM amount	seerumin IgM	lab
+left ventricular ejection fraction measurement	vasemman kammion ejektiofraktio	trait
+childhood trauma measurement	lapsuuden traumakokemusten mittaus	trait
+disease progression measurement	taudin etenemisen mittaus	trait
+bone fracture	luunmurtuma	trait
+vitamin B12 measurement	B12-vitamiini	lab
+retinal disorder	verkkokalvosairaus	trait
+cervical carcinoma	kohdunkaulan syöpä (karsinooma)	trait
+amyloid-beta measurement	beeta-amyloidi	lab
+left ventricular mass index	vasemman kammion massaindeksi	trait
+mosaic loss of chromosome X measurement	X-kromosomin mosaiikkinen kato	trait
+somatic genotype	somaattinen genotyyppi	trait
+polycystic ovary syndrome	munasarjojen monirakkulaoireyhtymä (PCOS)	trait
+colorectal adenoma	paksu- ja peräsuolen adenooma	trait
+amount of coagulation factor XII in blood	hyytymistekijä XII (veressä)	lab
+lower respiratory tract disorder	alahengitysteiden sairaus	trait
+Hernia	tyrä	trait
+serum IgA amount	seerumin IgA	lab
+Oral ulcer	suun haavauma	trait
+head circumference	päänympärys	trait
+peripheral vascular disease	ääreisverisuonten sairaus	trait
+total knee arthroplasty	polven tekonivelleikkaus	trait
+pulmonary embolism	keuhkoembolia (keuhkoveritulppa)	trait
+lactate measurement	laktaatti (maitohappo)	trait
+hyperopia	kaukotaitteisuus (kaukonäköisyys)	trait
+beta-2 microglobulin measurement	beeta-2-mikroglobuliini	lab
+morbid obesity	sairaalloinen lihavuus	trait
+age of onset of childhood onset asthma	lapsuudessa alkaneen astman alkamisikä	trait
+lymphoid neoplasm	imukudoksen kasvain	trait
+response to vaccine	rokotevaste	trait
+lobe attachment	korvannipukan kiinnittyminen	trait
+hyperthyroidism	kilpirauhasen liikatoiminta	trait
+eye disorder	silmäsairaus	trait
+verbal-numerical reasoning measurement	kielellis-numeerinen päättely	trait
+Tinnitus	tinnitus (korvien soiminen)	trait
+immature platelet count	epäkypsien verihiutaleiden määrä	lab
+right ventricular diastolic volume measurement	oikean kammion diastolinen tilavuus	trait
+polyp of colon	paksusuolen polyyppi	trait
+mitochondrial heteroplasmy measurement	mitokondrioiden heteroplasmia	trait
+ovarian cancer	munasarjasyöpä	trait
+platelet larger cell ratio	suurten verihiutaleiden osuus (P-LCR)	lab
+Abnormal skin pigmentation	ihon poikkeava pigmentaatio	trait
+sunburn	auringonpolttama	trait
+dentures	hammasproteesit	trait
+gastric carcinoma	mahasyöpä (karsinooma)	trait
+central nervous system cancer	keskushermoston syöpä	trait
+non-Hodgkin lymphoma	non-Hodgkin-lymfooma	trait
+serine measurement	seriini	lab
+coronary artery calcification	sepelvaltimoiden kalkkeutuminen	trait
+placenta mass	istukan paino	trait
+Epiretinal membrane	verkkokalvon pinnan kalvo (epiretinaalikalvo)	trait
+seborrheic keratosis	rasvasyylä (seborrooinen keratoosi)	trait
+wet macular degeneration	kostea silmänpohjan ikärappeuma	trait
+obsessive-compulsive symptom measurement	pakko-oireiden mittaus	trait
+anxiety disorder measurement	ahdistuneisuushäiriön mittaus	trait
+esophageal adenocarcinoma	ruokatorven adenokarsinooma	trait
+cardioembolic stroke	sydänperäinen aivoinfarkti (kardioembolinen)	trait
+mental disorder	mielenterveyden häiriö	trait
+influenza A (H1N1)	influenssa A (H1N1)	trait
+macular degeneration	silmänpohjan rappeuma (makuladegeneraatio)	trait
+bladder calculus	virtsarakkokivi	trait
+carpal tunnel syndrome	rannekanavaoireyhtymä	trait
+response to COVID-19 vaccine	COVID-19-rokotevaste	trait
+pulmonary artery diameter	keuhkovaltimon läpimitta	trait
+skin sensitivity to sun	ihon herkkyys auringolle	trait
+Chronic pain	krooninen kipu	trait
+cognitive decline measurement	kognitiivisen heikentymisen mittaus	trait
+lumbar disc herniation	lannerangan välilevytyrä	trait
+Takayasu arteritis	Takayasun arteriitti	trait
+circadian rhythm	vuorokausirytmi	trait
+benign colon neoplasm	paksusuolen hyvänlaatuinen kasvain	trait
+testicular germ cell tumor	kiveksen itusolukasvain	trait
+estrogen-receptor positive breast cancer	estrogeenireseptoripositiivinen rintasyöpä	trait
+post-traumatic stress disorder symptom measurement	traumaperäisen stressihäiriön oireiden mittaus	trait
+keratinocyte carcinoma	keratinosyyttiperäinen ihosyöpä	trait
+albumin:globulin ratio measurement	albumiinin ja globuliinin suhde	lab
+amount of erythropoietin	erytropoietiini (EPO)	lab
+clear cell renal carcinoma	kirkassoluinen munuaissyöpä	trait
+social interaction measurement	sosiaalinen vuorovaikutus	trait
+Thrombocytopenia	trombosytopenia (verihiutaleiden niukkuus)	trait
+kidney disorder	munuaissairaus	trait
+hip bone mineral density	lonkan luuntiheys	trait
+gait characteristic	kävelyn ominaisuudet	trait
+adipose amount	rasvakudoksen määrä	trait
+obstructive sleep apnea syndrome	obstruktiivinen uniapnea	trait
+eye colour measurement	silmien väri	trait
+coagulation factor V amount	hyytymistekijä V	lab
+rhinitis	nuha (riniitti)	trait
+psoriatic arthritis	nivelpsoriaasi	trait
+Opioid use measurement	opioidien käyttö	trait
+duodenal ulcer	pohjukaissuolihaava	trait
+digestive system disorder	ruoansulatuselimistön sairaus	trait
+pelvic organ prolapse	lantion elinten laskeuma	trait
+vertebral column disorder	selkärangan sairaus	trait
+alcoholic pancreatitis	alkoholin aiheuttama haimatulehdus	trait
+life span determination trait	elinikä	trait
+haptoglobin measurement	haptoglobiini	lab
+nephrotic syndrome	nefroottinen oireyhtymä	trait
+Moyamoya disease	moyamoya-tauti	trait
+information processing speed	tiedonkäsittelyn nopeus	trait
+major depressive episode	vakava masennusjakso	trait
+vaginal microbiome measurement	emättimen mikrobisto	lab
+late-onset Alzheimers disease	myöhään alkava Alzheimerin tauti	trait
+amyotrophic lateral sclerosis	ALS (amyotrofinen lateraaliskleroosi)	trait
+hippocampal CA4 volume	hippokampuksen CA4-alueen tilavuus	trait
+nasal cavity polyp	nenäpolyyppi	trait
+age at initiation of smoking	tupakoinnin aloitusikä	trait
+amount of sterol	sterolien määrä	lab
+Progressive visual loss	etenevä näön heikkeneminen	trait
+ovarian serous carcinoma	munasarjan seroosi karsinooma (munasarjasyöpä)	trait
+hypertriglyceridemia	hypertriglyseridemia (koholla olevat triglyseridit)	trait
+trait in response to apixaban	vaste apiksabaanille	trait
+encounter with health service	terveyspalvelujen käyttö (käynti)	trait
+Löfgren’s syndrome	Löfgrenin oireyhtymä	trait
+dermatophytosis	silsa (ihon sieni-infektio)	trait
+age of onset of asthma	astman alkamisikä	trait
+gestational age	raskauden kesto (gestaatioikä)	trait
+handedness	kätisyys	trait
+Antithrombotic agent use measurement	antitromboottisten lääkkeiden käyttö	trait
+hormone measurement	hormonien mittaus	lab
+multinodular goiter	monikyhmyinen struuma	trait
+optic disc area	näköhermon nystyn pinta-ala	trait
+NT-proBNP measurement	NT-proBNP (sydämen kuormituksen merkkiaine)	lab
+serotransferrin measurement	transferriini	lab
+lens disorder	mykiön sairaus	trait
+soluble transferrin receptor measurement	liukoinen transferriinireseptori	lab
+atherosclerosis	valtimonkovettumatauti (ateroskleroosi)	trait
+age at diagnosis	ikä diagnoosihetkellä	trait
+irritability measurement	ärtyneisyys	trait
+feeling nervous measurement	hermostuneisuuden tunne	trait
+aortic aneurysm	aortan aneurysma (aortan pullistuma)	trait
+eye morphology trait	silmän rakenne (morfologia)	trait
+glioblastoma	glioblastooma	trait
+sleep characteristic	unen ominaisuudet	trait
+clinical ideal cardiovascular health	ihanteellinen sydän- ja verisuoniterveys (kliiniset mittarit)	trait
+cytokine measurement	sytokiinien mittaus	lab
+keloid	keloidi (liikakasvuinen arpi)	trait
+seropositivity measurement	seropositiivisuus (vasta-aineet veressä)	lab
+subiculum volume	subiculumin tilavuus (hippokampus)	trait
+TPE interval measurement	TPE-väli (sydänfilmi)	trait
+creativity measurement	luovuus	trait
+chronic interstitial cystitis	krooninen interstitiaalinen kystiitti	trait
+total cholesterol change measurement	kokonaiskolesterolin muutos	lab
+QRS amplitude	QRS-amplitudi (sydänfilmi)	trait
+neuritic plaque measurement	neuriittisten plakkien määrä	trait
+hip bone size	lonkkaluun koko	trait
+keratoconus	keratokonus (sarveiskalvon kartiorappeuma)	trait
+feeling miserable measurement	alakuloisuuden tunne	trait
+analgesia requirement measurement	kipulääkityksen tarve	trait
+upper respiratory tract disorder	ylähengitysteiden sairaus	trait
+intestinal disorder	suolistosairaus	trait
+mortality	kuolleisuus	trait
+pulmonary function measurement	keuhkojen toiminta	trait
+loneliness measurement	yksinäisyys	trait
+heart rate response to exercise	sykkeen vaste rasitukseen	trait
+beverage consumption measurement	juomien kulutus	trait
+leptin measurement	leptiini	lab
+basophil percentage of granulocytes	basofiilien osuus granulosyyteistä	lab
+hippocampal CA1 volume	hippokampuksen CA1-alueen tilavuus	trait
+diabetic kidney disease	diabeettinen munuaistauti	trait
+visceral:abdominal adipose tissue ratio measurement	sisäelinrasvan ja vatsan rasvakudoksen suhde	trait
+dermatitis	ihotulehdus (dermatiitti)	trait
+preeclampsia	pre-eklampsia (raskausmyrkytys)	trait
+sensorineural hearing loss disorder	sensorineuraalinen kuulonalenema (sisäkorvaperäinen)	trait
+large artery stroke	suurten valtimoiden ateroskleroosiin liittyvä aivoinfarkti	trait
+nasopharyngeal neoplasm	nenänielun kasvain	trait
+leprosy	lepra (spitaali)	trait
+blood pressure trait	verenpaine	trait
+neck of femur size	reisiluun kaulan koko	trait
+upper aerodigestive tract neoplasm	ylempien hengitys- ja ruoansulatusteiden kasvain	trait
+acetone measurement	asetoni (ketoaine)	lab
+dehydroepiandrosterone sulphate measurement	DHEAS (dehydroepiandrosteronisulfaatti)	lab
+bipolar I disorder	tyypin 1 kaksisuuntainen mielialahäiriö	trait
+myeloproliferative disorder	myeloproliferatiivinen sairaus (luuytimen)	trait
+anemia (phenotype)	anemia	trait
+feeling "fed-up" measurement	kyllästyneisyyden tunne	trait
+dentate gyrus volume	pykäläpoimun tilavuus (hippokampus)	trait
+cirrhosis of liver	maksakirroosi	trait
+mammographic density measurement	rintojen tiiviys mammografiassa	trait
+neurotic disorder	neuroottinen häiriö	trait
+toxic multinodular goitre	toksinen monikyhmyinen struuma	trait
+cutaneous squamous cell carcinoma	ihon okasolusyöpä	trait
+developmental dysplasia of the hip	lonkan kehityksellinen dysplasia	trait
+thalamus volume	talamuksen tilavuus	trait
+transferrin saturation measurement	transferriinin kyllästeisyys (rauta)	lab
+disease	sairaus	trait
+myositis disease	lihastulehdus (myosiitti)	trait
+sleep apnea syndrome	uniapnea	trait
+alcohol dependence	alkoholiriippuvuus	trait
+aspirin use measurement	asetyylisalisyylihapon (aspiriinin) käyttö	trait
+urinary system trait	virtsaelimistön ominaisuus	trait
+vitamin D deficiency	D-vitamiinin puutos	trait
+gastric ulcer	mahahaava	trait
+familial lipoprotein lipase deficiency	perinnöllinen lipoproteiinilipaasin puutos	trait
+atrophic macular degeneration	silmänpohjan kuiva (atrofinen) rappeuma	trait
+ventricular rate measurement	kammiotaajuus (sydän)	trait
+amount of sphingolipid	sfingolipidien määrä	lab
+axial length measurement	silmän aksiaalinen pituus	trait
+brain injury	aivovamma	trait
+pulmonary artery root diameter	keuhkovaltimon tyven läpimitta	trait
+t-tau measurement	kokonais-tau-proteiini	lab
+Henoch-Schoenlein purpura	Henoch–Schönleinin purppura	trait
+autosomal dominant compelling helio-ophthalmic outburst syndrome	valoaivastusrefleksi (aivastelu kirkkaassa valossa)	trait
+heart disorder	sydänsairaus	trait
+trait in response to tamoxifen	vaste tamoksifeenille	trait
+amount of cholinesterase in blood serum	koliiniesteraasi seerumissa	lab
+poisoning	myrkytys	trait
+p-tau measurement	fosforyloitunut tau-proteiini	lab
+thyroglobulin measurement	tyreoglobuliini	lab
+pathological myopia	patologinen likinäköisyys	trait
+angiotensin-converting enzyme measurement	angiotensiinikonvertaasi (ACE)	lab
+congestive heart failure	sydämen vajaatoiminta (kongestiivinen)	trait
+esophageal cancer	ruokatorvisyöpä	trait
+esophageal disorder	ruokatorven sairaus	trait
+phlebitis	laskimotulehdus	trait
+thyrotoxicosis	tyreotoksikoosi (kilpirauhashormonien liikamäärä)	trait
+cardiomyopathy	kardiomyopatia (sydänlihassairaus)	trait
+Cannabis use	kannabiksen käyttö	trait
+response to selective serotonin reuptake inhibitor	vaste SSRI-lääkkeelle	trait
+idiopathic generalized epilepsy	idiopaattinen yleistynyt epilepsia	trait
+ACPA-positive rheumatoid arthritis	ACPA-positiivinen nivelreuma	trait
+visceral:gluteofemoral adipose tissue ratio measurement	sisäelinrasvan ja pakara-reisirasvan suhde	trait
+lymphoid leukemia	lymfaattinen leukemia	trait
+glomerulonephritis	munuaiskerästulehdus (glomerulonefriitti)	trait
+right ventricular ejection fraction measurement	oikean kammion ejektiofraktio	trait
+Thrombophlebitis	laskimontukkotulehdus (tromboflebiitti)	trait
+type 2 diabetes nephropathy	tyypin 2 diabeteksen munuaistauti	trait
+kidney failure	munuaisten vajaatoiminta	trait
+taxonomic microbiome measurement	mikrobiston taksonominen koostumus	lab
+corneal endothelial cell attribute	sarveiskalvon endoteelisolujen ominaisuus	trait
+blood sedimentation trait	lasko (senkka)	lab
+aggressive behavior characteristic	aggressiivinen käyttäytyminen	trait
+Cholecystitis	sappirakkotulehdus	trait
+Stuttering	änkytys	trait
+kidney volume	munuaisen tilavuus	trait
+aneurysm	aneurysma (valtimonpullistuma)	trait
+mean diffusivity measurement	keskimääräinen diffusiviteetti (aivojen diffuusiokuvaus)	trait
+injury	vamma	trait
+amount of gastrin in blood	gastriini	lab
+coagulation factor X amount	hyytymistekijä X	lab
+synophrys measurement	yhteen kasvaneet kulmakarvat	trait
+serum carcinoembryonic antigen measurement	CEA (karsinoembryonaalinen antigeeni)	lab
+hemoglobin A2 measurement	hemoglobiini A2	lab
+cerebrovascular disorder	aivoverenkiertohäiriö	trait
+ADHD symptom measurement	ADHD-oireet	trait
+pelvis bone mineral density	lantion luuntiheys	trait
+left ventricular stroke volume measurement	vasemman kammion iskutilavuus	trait
+lactobacillus phage virus seropositivity	seropositiivisuus laktobasillifaageille	lab
+chronic rhinosinusitis with nasal polyps	krooninen sivuontelotulehdus, johon liittyy nenäpolyyppeja	trait
+juvenile idiopathic arthritis	lastenreuma (juveniili idiopaattinen artriitti)	trait
+chin morphology trait	leuan muoto	trait
+cups of coffee per day measurement	kahvikuppien määrä päivässä	trait
+non-small cell lung carcinoma	ei-pienisoluinen keuhkosyöpä	trait
+diaphragmatic hernia	palleatyrä	trait
+hemolysis	hemolyysi (punasolujen hajoaminen)	trait
+Iron deficiency anemia	raudanpuuteanemia	trait
+Epidermal Inclusion Cyst	epidermoidikysta (ihokysta)	trait
+tuberculosis	tuberkuloosi	trait
+Lewy body dementia	Lewyn kappale -tauti	trait
+hippocampal CA3 volume	hippokampuksen CA3-alueen tilavuus	trait
+hippocampus molecular layer volume	hippokampuksen molekulaarikerroksen tilavuus	trait
+iron biomarker measurement	rauta-aineenvaihdunnan merkkiaineet	lab
+blood coagulation trait	veren hyytyminen	lab
+aortic valve calcification	aorttaläpän kalkkeutuminen	trait
+Brugada syndrome	Brugadan oireyhtymä	trait
+bowel opening frequency	ulostamistiheys	trait
+trunk bone mineral density	vartalon luuntiheys	trait
+acetate measurement	asetaatti	lab
+plant allergen seropositivity	seropositiivisuus kasviallergeeneille	lab
+rostrum of corpus callosum volume	aivokurkiaisen nokan tilavuus (rostrum)	trait
+benign neoplasm of eye	silmän hyvänlaatuinen kasvain	trait
+amount of cholinesterase in blood	koliiniesteraasi veressä	lab
+amount of coagulation factor VII in blood	hyytymistekijä VII	lab
+family history of lung cancer	keuhkosyöpä suvussa	trait
+cartilage thickness measurement	ruston paksuus	trait
+carbohydrate intake measurement	hiilihydraattien saanti	trait
+tinea unguium	kynsisieni	trait
+beta-amyloid 1-42 measurement	beeta-amyloidi 1-42	lab
+response to angiotensin-converting enzyme inhibitor	vaste ACE:n estäjälle	trait
+total iron binding capacity	kokonaisraudansitomiskyky (TIBC)	lab
+Stevens-Johnson syndrome	Stevens–Johnsonin oireyhtymä	trait
+body weights and measures	kehon paino ja mitat	trait
+feeling emotionally hurt measurement	loukatuksi tulemisen tunne	trait
+seborrheic dermatitis	taliköhnä (seborrooinen ihottuma)	trait
+anemia	anemia	trait
+diabetic ketoacidosis	diabeettinen ketoasidoosi (happomyrkytys)	trait
+blood donor	verenluovuttaja	trait
+response to xenobiotic stimulus	vaste vierasaineelle (esim. lääkkeelle)	trait
+Glucocorticoid use measurement	glukokortikoidien (kortisonin) käyttö	trait
+epilepsy	epilepsia	trait
+response to levodopa	vaste levodopalle	trait
+left atrium capacity	vasemman eteisen tilavuus	trait
+retinal nerve fibre layer thickness	verkkokalvon hermosäiekerroksen paksuus	trait
+biliary tract cancer	sappitiesyöpä	trait
+neuroblastoma	neuroblastooma	trait
+sleep apnea measurement	uniapnean mittaus	trait
+endometrial carcinoma	kohdun limakalvon syöpä (kohdunrungon syöpä)	trait
+Vasodilators used in cardiac diseases use measurement	sydänsairauksien verisuonia laajentavien lääkkeiden käyttö	trait
+drug-induced dyskinesia	lääkkeen aiheuttama dyskinesia (pakkoliikkeet)	trait
+dyslexia	lukihäiriö (dysleksia)	trait
+erythematosquamous dermatosis	punoittava ja hilseilevä ihotauti	trait
+homocysteine measurement	homokysteiini	lab
+toxic epidermal necrolysis	toksinen epidermaalinen nekrolyysi	trait
+fish consumption measurement	kalan syönti	trait
+respiratory failure	hengitysvajaus	trait
+oligodendroglioma	oligodendrogliooma	trait
+right ventricular stroke volume measurement	oikean kammion iskutilavuus	trait
+lactobacillus seropositivity	seropositiivisuus laktobasilleille	lab
+number of siblings	sisarusten määrä	trait
+Abnormality of the liver	maksan poikkeavuus	trait
+heart shape trait	sydämen muoto	trait
+sebaceous gland disorder	talirauhasten sairaus	trait
+language measurement	kielellisten kykyjen mittaus	trait
+HIV-1 infection	HIV-1-infektio	trait
+longitudinal alcohol consumption measurement	alkoholin kulutus pitkäaikaisseurannassa	trait
+Peptic ulcer and gastro-oesophageal reflux disease (GORD) drug use measurement	mahahaava- ja refluksilääkkeiden käyttö	trait
+response to stimulus	vaste ärsykkeeseen	trait
+COVID-19 symptoms measurement	COVID-19-oireet	trait
+able to hear with hearing aids	kuulee kuulokojeen avulla	trait
+aorta size trait	aortan koko	trait
+BMI-adjusted leptin measurement	leptiini (BMI-vakioitu)	lab
+susceptibility to childhood ear infection measurement	alttius lapsuusiän korvatulehduksille	trait
+reasoning	päättelykyky	trait
+renin measurement	reniini	lab
+caffeine metabolite measurement	kofeiinin aineenvaihduntatuotteet	lab
+pericardial fat amount	sydänpussin rasvan määrä	trait
+monoclonal gammopathy	monoklonaalinen gammapatia	trait
+HOMA-B	HOMA-B (haiman beetasolujen toiminta)	lab
+dilated cardiomyopathy	dilatoiva kardiomyopatia (laajentava sydänlihassairaus)	trait
+digit length ratio	sormien pituuksien suhde	trait
+SSRI use measurement	SSRI-lääkkeiden käyttö	trait
+response to endocrine therapy	vaste hormonihoitoon	trait
+Intrahepatic cholestasis of pregnancy	raskaushepatoosi (raskauskolestaasi)	trait
+family history of diabetes	diabetes suvussa	trait
+alcoholic liver disease	alkoholimaksasairaus	trait
+alcohol-related disorders	alkoholiin liittyvät häiriöt	trait
+lip morphology trait	huulten muoto	trait
+testicular cancer	kivessyöpä	trait
+Insulin resistance	insuliiniresistenssi	trait
+urticaria	nokkosihottuma (urtikaria)	trait
+transferrin glycosylation measurement	transferriinin glykosylaatio	lab
+ventral hernia	vatsanpeitteiden tyrä	trait
+spleen volume	pernan tilavuus	trait
+clostridiales seropositivity	seropositiivisuus Clostridiales-bakteereille	lab
+trauma complication	vamman komplikaatio	trait
+Combined hyperlipidemia	sekamuotoinen hyperlipidemia	trait
+asparagine measurement	asparagiini	lab
+lower urinary tract symptom	alavirtsatieoireet	trait
+pneumonia	keuhkokuume	trait
+vitamin k-dependent protein S measurement	proteiini S (veren hyytymisen estäjä)	lab
+nontoxic goiter	ei-toksinen struuma	trait
+breast density	rintojen tiiviys	trait
+vitamin B deficiency	B-vitamiinin puutos	trait
+cor pulmonale	cor pulmonale (keuhkosydänsairaus)	trait
+subcutaneous adipose tissue quality	ihonalaisen rasvakudoksen laatu	trait
+amount of proline	proliini	lab
+bacteria seropositivity	seropositiivisuus bakteereille	lab
+nasal disorder	nenän sairaus	trait
+pulmonary artery-aorta diameter ratio measurement	keuhkovaltimon ja aortan läpimittojen suhde	trait
+ocular hypotension	alhainen silmänpaine	trait
+L lactate dehydrogenase measurement	laktaattidehydrogenaasi (LD)	lab
+Moderate albuminuria	kohtalainen albuminuria	trait
+eosinophilic esophagitis	eosinofiilinen ruokatorvitulehdus	trait
+coat/hair morphology trait	hiusten ja karvojen rakenne	trait
+response to statin	vaste statiinille	trait
+interstitial lung disease	interstitiaalinen keuhkosairaus	trait
+seasonal allergic rhinitis	kausiluonteinen allerginen nuha (heinänuha)	trait
+lysine in blood amount	lysiini veressä	lab
+mammographic density percentage	rintojen tiiviys mammografiassa (prosenttiosuus)	trait
+prothrombin amount	protrombiini	lab
+polyp of large intestine	paksusuolen polyyppi	trait
+myoglobin measurement	myoglobiini	lab
+connective tissue disorder	sidekudossairaus	trait
+bone quantitative ultrasound measurement	luun kvantitatiivinen ultraäänimittaus	trait
+metastasis measurement	etäpesäkkeiden esiintyminen	trait
+susceptibility to shingles measurement	alttius vyöruusulle	trait
+acetoacetate measurement	asetoasetaatti (ketoaine)	lab
+clinical treatment	kliininen hoito	trait
+tonsillitis	nielurisatulehdus	trait
+antithrombin-III measurement	antitrombiini III	lab
+biliary liver cirrhosis	biliaarinen maksakirroosi	trait
+complement C3 measurement	komplementti C3	lab
+motion sickness	matkapahoinvointi	trait
+musculoskeletal system disorder	tuki- ja liikuntaelinsairaus	trait
+anti-GAD65 autoimmune neurological syndromes	anti-GAD65-vasta-aineisiin liittyvät neurologiset oireyhtymät	trait
+genu of corpus callosum volume	aivokurkiaisen polven tilavuus (genu)	trait
+soft tissue disease	pehmytkudossairaus	trait
+periodic limb movement disorder	jaksoittainen raajaliikehäiriö	trait
+atopic conjunctivitis	atooppinen sidekalvotulehdus	trait
+t-tau:beta-amyloid 1-42 ratio measurement	kokonais-taun ja beeta-amyloidi 1-42:n suhde	lab
+acute lymphoblastic leukemia	akuutti lymfoblastileukemia (ALL)	trait
+Behcet disease	Behçetin tauti	trait
+Sjogren syndrome	Sjögrenin oireyhtymä	trait
+presubiculum volume	presubiculumin tilavuus (hippokampus)	trait
+carcinoma of esophagus	ruokatorven karsinooma (ruokatorvisyöpä)	trait
+Neoplasms	kasvaimet (syöpä)	trait
+Breast Neoplasms	rinnan kasvaimet (rintasyöpä)	trait
+Hypertension	kohonnut verenpaine	trait
+Opioid-Related Disorders	opioideihin liittyvät häiriöt	trait
+HIV infectious disease	HIV-infektio	trait
+Drug Toxicity	lääkkeen haittavaikutukset (toksisuus)	trait
+Tobacco Use Disorder	tupakkariippuvuus (tupakan käytön häiriö)	trait
+Alcohol abuse	alkoholin väärinkäyttö	trait
+Heroin Dependence	heroiiniriippuvuus	trait
+Cystic Fibrosis	kystinen fibroosi	trait
+Kidney Transplantation	munuaisensiirto	trait
+Colorectal Neoplasms	paksu- ja peräsuolen kasvaimet (suolistosyöpä)	trait
+Neutropenia	neutropenia (neutrofiilien niukkuus)	trait
+Drug Reaction with Eosinophilia and Systemic Symptoms	DRESS-oireyhtymä (vaikea lääkeainereaktio)	trait
+Malignant Hyperthermia	maligni hypertermia	trait
+Pain, Postoperative	leikkauksen jälkeinen kipu	trait
+Depression	masennus	trait
+Attention Deficit Disorder with Hyperactivity	ADHD (aktiivisuuden ja tarkkaavuuden häiriö)	trait
+Coronary Artery Disease	sepelvaltimotauti	trait
+Diabetes Mellitus, Type 2	tyypin 2 diabetes	trait
+Osteosarcoma	osteosarkooma (luusyöpä)	trait
+Ovarian Neoplasms	munasarjan kasvaimet (munasarjasyöpä)	trait
+adverse events	haittatapahtumat	trait
+Depressive Disorder	masennushäiriö	trait
+Chronic hepatitis C virus infection	krooninen C-hepatiitti	trait
+Ototoxicity	ototoksisuus (sisäkorvan vaurio)	trait
+Prostatic Neoplasms	eturauhasen kasvaimet (eturauhassyöpä)	trait
+Severe Cutaneous Adverse Reactions	vaikeat ihoreaktiot (lääkehaitta)	trait
+Acute coronary syndrome	sepelvaltimotautikohtaus	trait
+Leukopenia	leukopenia (valkosolujen niukkuus)	trait
+Cocaine dependence	kokaiiniriippuvuus	trait
+Psychotic Disorder	psykoottinen häiriö	trait
+Weight gain	painonnousu	trait
+Toxic liver disease	toksinen maksasairaus	trait
+Leukemia, Myeloid, Acute	akuutti myelooinen leukemia (AML)	trait
+Inflammatory Bowel Diseases	tulehdukselliset suolistosairaudet (IBD)	trait
+Nausea	pahoinvointi	trait
+Vomiting	oksentelu	trait
+Pancreatic Neoplasms	haiman kasvaimet (haimasyöpä)	trait
+Liver transplantation	maksansiirto	trait
+Beta-thalassemia and related diseases	beetatalassemia ja siihen liittyvät sairaudet	trait
+Coronary Disease	sepelvaltimotauti	trait
+Drug Hypersensitivity	lääkeyliherkkyys	trait
+Gastrointestinal Stromal Tumors	gastrointestinaaliset stroomakasvaimet (GIST)	trait
+Maculopapular Exanthema	makulopapulaarinen ihottuma	trait
+Nasopharyngeal Neoplasms	nenänielun kasvaimet	trait
+Hyperlipidemias	hyperlipidemiat (veren korkeat rasva-arvot)	trait
+Mesothelioma	mesoteliooma	trait
+Fabry Disease	Fabryn tauti	trait
+Anxiety Disorders	ahdistuneisuushäiriöt	trait
+Substance-Related Disorders	päihdehäiriöt	trait
+Hepatitis C virus infection	C-hepatiitti	trait
+Drug-induced liver injury	lääkkeen aiheuttama maksavaurio	trait
+Mental Disorders	mielenterveyden häiriöt	trait
+Nephrotoxicity	munuaistoksisuus (munuaisvaurio)	trait
+Diarrhea	ripuli	trait
+Osteonecrosis	osteonekroosi (luukuolio)	trait
+Migraine without Aura	auraton migreeni	trait
+Transplantation	elin- tai kudossiirto	trait
+Neonatal Abstinence Syndrome	vastasyntyneen vieroitusoireyhtymä	trait
+Testicular Neoplasms	kiveksen kasvaimet (kivessyöpä)	trait
+Lung Neoplasms	keuhkojen kasvaimet (keuhkosyöpä)	trait
+Hemorrhage	verenvuoto	trait
+Myelosuppression	luuydinlama (myelosuppressio)	trait
+statin-related myopathy	statiineihin liittyvä myopatia (lihashaitta)	trait
+Agranulocytosis	agranulosytoosi (jyvässolukato)	trait
+Chronic myelogenous leukemia, BCR-ABL1 positive	krooninen myelooinen leukemia (BCR-ABL1-positiivinen)	trait
+Colonic Neoplasms	paksusuolen kasvaimet (paksusuolisyöpä)	trait
+Menopause	vaihdevuodet (menopaussi)	trait
+Mucositis	limakalvotulehdus (mukosiitti)	trait
+Stomach Neoplasms	mahalaukun kasvaimet (mahasyöpä)	trait
+Major Adverse Cardiac Events (MACE)	vakavat sydäntapahtumat (MACE)	trait
+Lung transplantation	keuhkonsiirto	trait
+Multiple Myeloma	multippeli myelooma	trait
+Exanthema	ihottuma (eksanteema)	trait
+Lymphoma	lymfooma (imukudossyöpä)	trait
+Burkitt Lymphoma	Burkittin lymfooma	trait
+Migraine with Aura	aurallinen migreeni	trait
+Metastatic neoplasm	etäpesäkkeinen kasvain	trait
+Aspirin-induced asthma	aspiriinin laukaisema astma	trait
+Hyperbilirubinemia	hyperbilirubinemia (koholla oleva bilirubiini)	trait
+Cardiovascular Disease	sydän- ja verisuonitauti	trait
+Organ Transplantation	elinsiirto	trait
+Somnolence	uneliaisuus	trait
+Urinary Bladder Neoplasms	virtsarakon kasvaimet (rakkosyöpä)	trait
+Hematopoietic stem cell transplantation	veren kantasolujen siirto	trait
+overall survival	kokonaiselossaoloaika	trait
+Cough	yskä	trait
+Hypertrophy, Left Ventricular	vasemman kammion hypertrofia (liikakasvu)	trait
+Malaria	malaria	trait
+Gastroesophageal Reflux	refluksi (mahansisällön nousu ruokatorveen)	trait
+Hemolytic Anemia	hemolyyttinen anemia	trait
+Lymphoma, T-Cell	T-solulymfooma	trait
+Peripheral Nervous System Diseases	ääreishermoston sairaudet	trait
+Hand-foot syndrome	käsi-jalkaoireyhtymä	trait
+Gastrointestinal toxicity	ruoansulatuskanavan haittavaikutukset (toksisuus)	trait
+Neuropathic pain	neuropaattinen kipu (hermokipu)	trait
+Myalgia	lihaskipu	trait
+Apnea	hengityskatkos (apnea)	trait
+Schizoaffective disorder	skitsoaffektiivinen häiriö	trait
+Helicobacter Infections	helikobakteeri-infektiot	trait
+Acquired Long QT Syndrome (aLQTS)	hankinnainen pitkä QT -oireyhtymä	trait
+Transplant rejection	siirteen hyljintä	trait
+Heart valve replacement	sydänläpän vaihto (tekoläppä)	trait
+Stroke	aivohalvaus	trait
+Arthritis, Psoriatic	nivelpsoriaasi	trait
+Autism	autismi	trait
+Hypersensitivity	yliherkkyys	trait
+Cardiac rhythm disease	sydämen rytmihäiriö	trait
+Drug interaction with drug	lääkkeiden yhteisvaikutus	trait
+Myotonic Disorders	myotoniset sairaudet	trait
+Pruritus	kutina	trait
+Constipation	ummetus	trait
+Neurotoxicity Syndromes	neurotoksisuusoireyhtymät (hermostoon kohdistuvat haitat)	trait
+Respiratory Insufficiency	hengitysvajaus	trait
+Juvenile Rheumatoid Arthritis	lastenreuma	trait
+Hyperprolactinemia	hyperprolaktinemia (koholla oleva prolaktiini)	trait
+Rectal Neoplasms	peräsuolen kasvaimet (peräsuolisyöpä)	trait
+Cardiotoxicity	sydäntoksisuus (sydämeen kohdistuva haitta)	trait
+Leukemia	leukemia	trait
+Rhabdomyolysis	rabdomyolyysi (lihaskudoksen hajoaminen)	trait
+Physiological sexual disorder	seksuaalinen toimintahäiriö	trait
+Delirium	delirium (sekavuustila)	trait
+Urinary Retention	virtsaumpi	trait
+Tachycardia	takykardia (nopea syke)	trait
+Hyperglycemia	hyperglykemia (korkea verensokeri)	trait
+Liver Cirrhosis	maksakirroosi	trait
+Infectious disease	infektiotauti (tartuntatauti)	trait
+Postoperative Nausea and Vomiting	leikkauksen jälkeinen pahoinvointi ja oksentelu	trait
+over-anticoagulation	liiallinen antikoagulaatio (liian voimakas verenohennus)	trait
+Erectile Dysfunction	erektiohäiriö	trait
+Spondylitis, Ankylosing	selkärankareuma	trait
+Edema	turvotus	trait
+Neoplasm of esophagus	ruokatorven kasvain	trait
+Muscular Diseases	lihassairaudet	trait
+Obesity	lihavuus	trait
+Liver cancer	maksasyöpä	trait
+Hypoventilation	hypoventilaatio (riittämätön hengitys)	trait
+Panic Disorder	paniikkihäiriö	trait
+Kidney Neoplasms	munuaisen kasvaimet (munuaissyöpä)	trait
+Methamphetamine dependence	metamfetamiiniriippuvuus	trait
+Progression-free survival	etenemisvapaa elossaoloaika	trait
+Overdose	yliannostus	trait
+Death	kuolema	trait
+Pancreatitis	haimatulehdus	trait
+Tardive Dyskinesia	tardiivi dyskinesia (myöhäisdyskinesia)	trait
+Pancytopenia	pansytopenia (kaikkien verisolujen niukkuus)	trait
+Asthenia	voimattomuus (astenia)	trait
+Dizziness	huimaus	trait
+Thrombotic disease	veritulppasairaus (tromboosi)	trait
+Liver Failure, Acute	akuutti maksan vajaatoiminta	trait
+Acquired Immunodeficiency Syndrome	AIDS (hankinnainen immuunikato-oireyhtymä)	trait
+Hyperlipoproteinemia Type II	tyypin II hyperlipoproteinemia	trait
+Vascular Diseases	verisuonisairaudet	trait
+Neuroendocrine Tumors	neuroendokriiniset kasvaimet	trait
+Heart transplantation	sydämensiirto	trait
+Carcinoma, Squamous Cell	okasolusyöpä (levyepiteelikarsinooma)	trait
+Hypoglycemia	hypoglykemia (matala verensokeri)	trait
+Hypotensive disorder	matala verenpaine (hypotensio)	trait
+Discontinuation	hoidon keskeyttäminen	trait
+Pneumonitis	pneumoniitti (keuhkokudoksen tulehdus)	trait
+Lupus Nephritis	lupusnefriitti (SLE-munuaistulehdus)	trait
+Cardiomyopathy, Dilated	dilatoiva kardiomyopatia	trait
+sedation	sedaatio (rauhoittava vaikutus)	trait
+Dyslipidaemia	dyslipidemia (rasva-aineenvaihdunnan häiriö)	trait
