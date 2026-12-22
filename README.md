@@ -1,5 +1,8 @@
 # DNA-tutkimusvertailu
 
+*In English: see [DNA Research Comparison](#dna-research-comparison-in-english) at the end of this page.
+The app itself has an English interface.*
+
 Lukee 23andMe-raakadatasi, vertaa sitä julkisiin tutkimustietokantoihin ja
 näyttää päivitysten välillä, mitä osumissasi on muuttunut. Kaikki tapahtuu
 omalla koneellasi.
@@ -32,6 +35,11 @@ Sovellus avautuu selaimeen osoitteeseen `http://127.0.0.1:8765/`.
 
 Valinnat: `--port 8766` vaihtaa portin, `--data <hakemisto>` tallennuspaikan
 (oletus `./data`), `--no-browser` jättää selaimen avaamatta.
+
+**Kieli.** Käyttöliittymä on suomeksi ja englanniksi. Kielen voi vaihtaa oikean
+yläkulman painikkeista **FI** ja **EN**, ja selain muistaa valinnan. Ensimmäisellä kerralla
+sivu on suomeksi, jos suomi on selaimesi kielten joukossa, muuten englanniksi.
+`--lang en` tai `--lang fi` avaa sovelluksen suoraan valitulla kielellä.
 
 ## Yksityisyys
 
@@ -179,3 +187,32 @@ Hakemisto `data/` on `.gitignore`ssa. Älä vie omaa raakadataasi tai tiedostoa
 ## Lisenssi
 
 [MIT](LICENSE). Lähdetietokannoilla on omat lisenssinsä, ks. taulukko yllä.
+
+## DNA Research Comparison (in English)
+
+Reads your 23andMe raw data, compares it with public research databases (ClinVar, GWAS
+Catalog, CPIC, ClinPGx) and shows, between updates, what has changed in your hits.
+Everything happens on your own computer.
+
+**This is not a medical diagnosis.** Confirm a serious finding with a clinical genetic
+test, and do not change any medication without talking to a doctor.
+
+You need Python 3.9 or newer and nothing else.
+
+```bash
+git clone https://github.com/turso-otus/dnascan.git
+cd dnascan
+python3 -m dnascan --lang en
+```
+
+The app opens in your browser at `http://127.0.0.1:8765/`. Choose your raw data file
+(23andMe: Settings → 23andMe Data → Download raw data, then unzip), and press
+**Update sources**. The first run downloads about 550 MB.
+
+- Switch the language with the **FI** / **EN** buttons in the top right corner.
+- Your DNA file and results are stored only in `data/dnascan.db`. The app downloads whole
+  public databases from fixed addresses and never adds anything from your data to a request.
+- In English the cards use the sources' own English names for traits and conditions. The
+  simplified Finnish names come from a glossary that exists only in Finnish.
+- The rest of this page (how to read the cards, the states of the drug genes, and what the
+  app cannot see) is in Finnish only.

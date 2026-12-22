@@ -3,6 +3,7 @@
 Built from the stored hit when it is shown, never stored: the wording can change
 without the change tracking seeing every hit as changed. A sentence never says more
 than the source does: a direction or a size is given only when the source gives one.
+explain_en.py says the same in English.
 """
 from __future__ import annotations
 
@@ -312,7 +313,11 @@ def _cpic(hit: Dict[str, Any], detail: Dict[str, Any]) -> Dict[str, Any]:
     return {"title_fi": None, "sentence": sentence, "certainty": certainty, "effect": None}
 
 
-def explain(hit: Dict[str, Any], glossary: Optional[Glossary] = None) -> Dict[str, Any]:
+def explain(hit: Dict[str, Any], glossary: Optional[Glossary] = None, lang: str = "fi") -> Dict[str, Any]:
+    if lang == "en":
+        from . import explain_en  # it builds on this module
+
+        return explain_en.explain(hit)
     glossary = terms_fi.default_glossary() if glossary is None else glossary
     detail = hit.get("detail") or {}
     source = hit.get("source")

@@ -51,6 +51,10 @@ button, input, select { font: inherit; color: inherit; }
 .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
 .top .btn { background: #fff; color: var(--ink); }
 .top .btn.quiet { background: transparent; color: #fff; border-color: #6d8891; }
+.lang { display: flex; align-self: center; border: 1px solid #6d8891; border-radius: 6px; overflow: hidden; }
+.lang button { border: 0; background: transparent; color: #c4d4d9; padding: 9px 11px; cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: 600; }
+.lang button + button { border-left: 1px solid #6d8891; }
+.lang button[aria-pressed="true"] { background: #fff; color: var(--ink); }
 .btn.small { padding: 5px 12px; font-weight: 500; background: var(--surface); color: var(--action); border-color: var(--line); }
 .notice { background: var(--warn-bg); color: var(--warn-ink); font-size: 0.93rem; padding: 9px 0; border-bottom: 1px solid #ecd9a0; }
 .notice p { margin: 0; max-width: 78ch; }
@@ -161,10 +165,14 @@ td.notes summary { cursor: pointer; color: var(--ink); }
 <header class="top">
   <div class="wrap">
     <div>
-      <h1>DNA-tutkimusvertailu</h1>
+      <h1 id="apptitle">DNA-tutkimusvertailu</h1>
       <p class="file" id="fileinfo">Ladataan…</p>
     </div>
     <div class="actions">
+      <div class="lang" id="lang" role="group" aria-label="Kieli / Language">
+        <button type="button" data-lang="fi" lang="fi" title="Suomi">FI</button>
+        <button type="button" data-lang="en" lang="en" title="English">EN</button>
+      </div>
       <input type="file" id="file" hidden accept=".txt,text/plain">
       <button class="btn quiet" id="choose" type="button">Valitse raakadatatiedosto</button>
       <button class="btn" id="update" type="button" disabled>Päivitä lähteet</button>
@@ -172,7 +180,7 @@ td.notes summary { cursor: pointer; color: var(--ink); }
   </div>
 </header>
 <div class="notice"><div class="wrap">
-  <p>Tämä ei ole lääketieteellinen diagnoosi. 23andMen sirudata antaa harvinaisista muutoksista usein vääriä positiivisia. Varmista vakava löydös kliinisellä testillä äläkä muuta lääkitystä puhumatta lääkärin kanssa.</p>
+  <p id="notice">Tämä ei ole lääketieteellinen diagnoosi. 23andMen sirudata antaa harvinaisista muutoksista usein vääriä positiivisia. Varmista vakava löydös kliinisellä testillä äläkä muuta lääkitystä puhumatta lääkärin kanssa.</p>
 </div></div>
 
 <main class="wrap">
@@ -183,42 +191,319 @@ td.notes summary { cursor: pointer; color: var(--ink); }
 
 <script>
 "use strict";
-const TABS = [
-  { id: "news", label: "Uutta", sources: null,
-    intro: "Osumat, jotka ovat tulleet, muuttuneet tai poistuneet sen jälkeen, kun viimeksi merkitsit ne nähdyiksi." },
-  { id: "health", label: "Terveys", sources: ["clinvar"],
-    intro: "ClinVarin luokittelemat muutokset, joista sinulla on vähintään yksi kopio. Yksi kopio peittyvästi periytyvästä muutoksesta tarkoittaa yleensä kantajuutta, ei sairautta. Insertioista ja deleetioista näytetään vain yksiselitteiset tapaukset.",
-    levels: [[0, "Kaikki tarkastustasot"], [1, "Vähintään 1 tähti"], [2, "Vähintään 2 tähteä"], [3, "Asiantuntijapaneeli tai hoitosuositus"]] },
-  { id: "traits", label: "Tutkimusyhteydet", sources: ["gwas"],
-    intro: "GWAS Catalogin tutkimusyhteydet, joissa sinulla on tutkimuksen vaikutusalleeli. Yhteys on tilastollinen havainto suuressa ihmisjoukossa, ei toteamus sinusta. Varmuus kertoo, kuinka varmasti yhteys on todellinen. Vaikutus kertoo, kuinka suureen eroon alleeli liittyy, ja ero on yleensä pieni. Yhteys ei todista, että alleeli aiheuttaa eron.",
-    levels: [[0, "Kaikki varmuustasot"], [2, "Vähintään vahva varmuus (p ≤ 1e-10)"], [3, "Hyvin vahva varmuus (p ≤ 1e-20)"]],
-    kinds: [["traits", "Sairaudet ja ominaisuudet"], ["measurements", "Laboratorio- ja pitoisuusmittaukset"], ["", "Kaikki tutkimusyhteydet"]] },
-  { id: "drugs", label: "Lääkkeet", sources: ["cpic", "pgx"],
-    intro: "CPIC:n lääkesuositukset niistä geeneistä, joissa raakadatassasi näkyi muutos, sekä ClinPGx:n yksittäisten geenimerkkien annotaatiot. Geenistä, jossa ei näkynyt muutosta, ei näytetä suositusta, ellei kaikkia sen kohtia voitu tarkistaa.",
-    levels: [[0, "Kaikki näyttötasot"], [3, "Vähintään kohtalainen näyttö"], [4, "Vain vahva näyttö"]] },
-];
+// Every text of the page, in both languages. The two tables have the same keys
+// (tests/test_page_strings.py checks it). The keys of the small lookup tables inside
+// (steps, categories, geneStates) are values the server stores and are not translated.
+const STRINGS = {
+// --- strings: fi ---
+fi: {
+  locale: "fi-FI",
+  megabytes: n => n.replace(".", ",") + " Mt",
+  title: "DNA-tutkimusvertailu",
+  loading: "Ladataan…",
+  choose: "Valitse raakadatatiedosto",
+  update: "Päivitä lähteet",
+  notice: "Tämä ei ole lääketieteellinen diagnoosi. 23andMen sirudata antaa harvinaisista muutoksista usein vääriä positiivisia. Varmista vakava löydös kliinisellä testillä äläkä muuta lääkitystä puhumatta lääkärin kanssa.",
+  tabNews: "Uutta",
+  tabNewsIntro: "Osumat, jotka ovat tulleet, muuttuneet tai poistuneet sen jälkeen, kun viimeksi merkitsit ne nähdyiksi.",
+  tabHealth: "Terveys",
+  tabHealthIntro: "ClinVarin luokittelemat muutokset, joista sinulla on vähintään yksi kopio. Yksi kopio peittyvästi periytyvästä muutoksesta tarkoittaa yleensä kantajuutta, ei sairautta. Insertioista ja deleetioista näytetään vain yksiselitteiset tapaukset.",
+  tabHealthLevels: ["Kaikki tarkastustasot", "Vähintään 1 tähti", "Vähintään 2 tähteä", "Asiantuntijapaneeli tai hoitosuositus"],
+  tabTraits: "Tutkimusyhteydet",
+  tabTraitsIntro: "GWAS Catalogin tutkimusyhteydet, joissa sinulla on tutkimuksen vaikutusalleeli. Yhteys on tilastollinen havainto suuressa ihmisjoukossa, ei toteamus sinusta. Varmuus kertoo, kuinka varmasti yhteys on todellinen. Vaikutus kertoo, kuinka suureen eroon alleeli liittyy, ja ero on yleensä pieni. Yhteys ei todista, että alleeli aiheuttaa eron.",
+  tabTraitsLevels: ["Kaikki varmuustasot", "Vähintään vahva varmuus (p ≤ 1e-10)", "Hyvin vahva varmuus (p ≤ 1e-20)"],
+  tabTraitsKinds: ["Sairaudet ja ominaisuudet", "Laboratorio- ja pitoisuusmittaukset", "Kaikki tutkimusyhteydet"],
+  tabDrugs: "Lääkkeet",
+  tabDrugsIntro: "CPIC:n lääkesuositukset niistä geeneistä, joissa raakadatassasi näkyi muutos, sekä ClinPGx:n yksittäisten geenimerkkien annotaatiot. Geenistä, jossa ei näkynyt muutosta, ei näytetä suositusta, ellei kaikkia sen kohtia voitu tarkistaa.",
+  tabDrugsLevels: ["Kaikki näyttötasot", "Vähintään kohtalainen näyttö", "Vain vahva näyttö"],
+  steps: { lataus: "Ladataan", vertailu: "Verrataan" },
+  preparing: "Valmistellaan",
+  statuses: { new: "Uusi", changed: "Muuttunut", removed: "Poistunut" },
+  categories: {
+    "patogeeninen": "Patogeeninen", "lääkevaste": "Lääkevaste", "riskitekijä": "Riskitekijä",
+    "Efficacy": "Teho", "Toxicity": "Haittavaikutukset", "Dosage": "Annostus",
+    "Metabolism/PK": "Aineenvaihdunta elimistössä", "PD": "Vaikutustapa", "Other": "Muu vaste",
+  },
+  tracked: {
+    significance: "Luokitus", review_status: "Tarkastustaso", phenotypes: "Tila",
+    p_value: "p-arvo", effect: "Vaikutus", trait: "Ominaisuus",
+    level: "Näyttötaso", text: "Tulkinta", drugs: "Lääkkeet",
+    diplotype: "Alleelit", phenotype: "Fenotyyppi", implications: "Merkitys",
+    recommendation: "Suositus", classification: "Suosituksen vahvuus",
+  },
+  geneStates: {
+    "arvioitu": "Arvioitu", "osittainen": "Osittain arvioitu", "oletus": "Oletus, ei todettu",
+    "epäselvä": "Epäselvä", "ei tulkittavissa": "Ei tulkittavissa", "ei arvioitavissa": "Ei arvioitavissa",
+  },
+  requestFailed: status => "Pyyntö epäonnistui (" + status + ")",
+  fileInfo: (count, loaded, build) => count + " geenimerkkiä ladattu " + loaded + (build ? ", genomiversio " + build : ""),
+  noFile: "Raakadatatiedostoa ei ole vielä valittu",
+  buildWarning: "Tiedoston genomiversio ei ole 37, joten ClinVar-vertailu tehdään vain rs-tunnisteilla ja osa merkeistä jää pois.",
+  firstUpdate: "Ensimmäinen päivitys lataa noin 550 Mt ja kestää useita minuutteja.",
+  sourceFailed: name => name + " jäi päivittämättä. Sen aiemmat tulokset ovat ennallaan.",
+  updateNotStarted: "Päivitys ei käynnistynyt.",
+  yourGenotype: "Genotyyppisi ",
+  unknown: "ei tiedossa",
+  inClinvar: "ClinVarissa: ",
+  indel: "Insertio tai deleetio, tulkinta epävarmempi",
+  copies: n => n === 2 ? "2 kopiota" : "1 kopio",
+  classification: "Luokitus",
+  variant: "Muutos",
+  reviewStatus: "Tarkastustaso",
+  lastEvaluated: "Arvioitu viimeksi",
+  source: "Lähde",
+  openClinvar: "Avaa ClinVarissa",
+  pathogenicAdvice: "Sirudatan harvinaiset löydökset ovat usein vääriä positiivisia. Varmista tämä kliinisellä geenitestillä ennen kuin teet johtopäätöksiä.",
+  effectAllele: (allele, n) => "vaikutusalleeli " + allele + ", sinulla " + n + (n === 1 ? " kopio" : " kopiota"),
+  inStudy: "Tutkimuksessa: ",
+  traitInSource: "Ominaisuus lähteessä",
+  effectValue: "Vaikutus (OR tai beta)",
+  confidenceInterval: "Luottamusväli",
+  alleleFrequency: "Vaikutusalleelin yleisyys",
+  study: "Tutkimus",
+  publication: "Julkaisu",
+  openGwas: "Avaa GWAS Catalogissa",
+  group: "ryhmä: ",
+  resultUnusual: "Poikkeava tulos",
+  resultUsual: "Tavanomainen tulos",
+  resultNoInterpretation: "CPIC ei anna tulokselle tulkintaa",
+  notAssessed: "Ei arvioitu: ",
+  othersNotExcluded: "Muita alleeleja ei voitu sulkea pois",
+  cpicSummary: "CPIC:n suositus (englanniksi)",
+  phenotype: "Fenotyyppi",
+  implications: "Merkitys",
+  strength: "Suosituksen vahvuus",
+  comments: "Huomioita",
+  guideline: "Hoitosuositus",
+  openCpic: "Avaa CPIC-suositus",
+  missingAdvice: genes => "Suositus on tilanteeseen, jossa geeniä " + genes + " ei ole testattu. Sen tulos voi muuttaa suositusta. Katso geenien tila kattavuustaulukosta.",
+  uncertainAdvice: "Tulos perustuu vain niihin kohtiin, jotka siru mittaa. Katso kattavuustaulukosta, mitä alleeleja ei voitu sulkea pois.",
+  pgxSummary: "ClinPGx:n kuvaus (englanniksi)",
+  singleMarker: "Yksittäinen geenimerkki",
+  condition: "Tila",
+  openPgx: "Avaa ClinPGx:ssä",
+  certainty: "Varmuus",
+  effectSize: "Vaikutuksen suuruus",
+  effect: "Vaikutus",
+  goesUp: "liittyy suurempaan",
+  goesDown: "liittyy pienempään",
+  untitled: "Nimetön",
+  removedNote: "Lähde ei enää tue tätä osumaa: luokitus on muuttunut tai tieto on poistettu.",
+  details: "Tiedot ja lähde",
+  phenotypeUnknown: "fenotyyppi ei tiedossa",
+  or: " tai ",
+  and: " ja ",
+  showAllNotExcluded: n => "Näytä kaikki " + n + " alleelia, joita ei voitu sulkea pois",
+  assumed: "Oletus: ",
+  genesTitle: "Mitä lääkegeeneistä voitiin arvioida",
+  genesIntro: "Lyhyt osumalista ei tarkoita, että lääkkeet sopivat sinulle. Tulos pätee vain niihin kohtiin, jotka siru mittaa: ”kohtia sirulla” kertoo, kuinka moni geenin määrittävistä kohdista löytyi raakadatastasi. ”Oletus” tarkoittaa, että mitatuissa kohdissa ei näkynyt muutoksia, mutta muutosta ei voitu sulkea pois. Siitä ei näytetä lääkesuositusta.",
+  genesColumns: ["Geeni", "Tila", "Alleelit", "Fenotyyppi", "Kohtia sirulla"],
+  startTitle: "Aloita valitsemalla 23andMe-raakadatatiedosto",
+  startHow: "Lataa tiedosto 23andMe-tililtäsi kohdasta Settings, 23andMe Data, Download raw data. Pura zip-paketti ja valitse sen sisältämä tekstitiedosto.",
+  startPrivacy: "Tiedosto luetaan vain tälle koneelle. Verkosta haetaan ainoastaan julkiset tietokannat kokonaisina, eikä pyyntöihin lisätä mitään DNA-datastasi.",
+  fetchTitle: "Hae seuraavaksi tutkimuslähteet",
+  fetchHow: "Paina Päivitä lähteet. Ensimmäinen kerta lataa noin 550 Mt ja muodostaa lähtötason, johon myöhemmät päivitykset verrataan.",
+  notComparedTitle: "Vertailua ei ole vielä tehty",
+  notCompared: names => names + ": lähdettä ei ole vielä verrattu tähän tiedostoon. Paina Päivitä lähteet.",
+  nothingNewTitle: "Ei uutta",
+  nothingNew: "Lähteistä ei ole tullut muutoksia osumiisi sen jälkeen, kun viimeksi merkitsit ne nähdyiksi. Paina Päivitä lähteet hakeaksesi uusimmat versiot.",
+  noHitsTitle: "Ei osumia näillä rajauksilla",
+  loosen: "Kokeile väljempää hakua tai poista rajaus.",
+  noDrugHits: "Raakadatastasi ei löytynyt lääkegeenien muutoksia, joihin lähteissä on suositus. Tämä ei tarkoita, että lääkkeet sopivat sinulle: katso kattavuustaulukosta, mitä voitiin arvioida.",
+  noSourceHits: "Tästä lähteestä ei löytynyt genotyyppiisi sopivia osumia.",
+  searchPlaceholder: "Hae suomeksi tai englanniksi: nimi, geeni tai rs-tunniste",
+  search: "Haku",
+  evidenceFilter: "Näytön vahvuus",
+  topicFilter: "Aihepiiri",
+  allTopics: "Kaikki aihepiirit",
+  kindFilter: "Tutkimusyhteyden laji",
+  markSeen: "Merkitse nähdyiksi",
+  missingFromList: names => names + ": lähdettä ei ole vielä verrattu tähän tiedostoon, joten sen osumat puuttuvat tästä listasta.",
+  range: (first, last, total) => "Osumat " + first + "–" + last + " / " + total,
+  previous: "Edelliset",
+  next: "Seuraavat",
+  offline: "Sovellukseen ei saada yhteyttä. Onko se vielä käynnissä?",
+  baselineDone: "Lähteet haettu. Tämä ajo on lähtötaso, ja seuraavat päivitykset näyttävät muutokset siihen.",
+  updateDone: (added, changed, removed) => "Päivitys valmis: " + added + " uutta, " + changed + " muuttunutta ja " + removed + " poistunutta osumaa.",
+  readingFile: name => "Luetaan tiedostoa " + name + "…",
+  fileRead: count => "Tiedosto luettu: " + count + " geenimerkkiä. Paina Päivitä lähteet vertaillaksesi.",
+  keptOld: ". Aiempi tiedosto ja tulokset ovat ennallaan.",
+},
+// --- strings: en ---
+en: {
+  locale: "en-GB",
+  megabytes: n => n + " MB",
+  title: "DNA Research Comparison",
+  loading: "Loading…",
+  choose: "Choose raw data file",
+  update: "Update sources",
+  notice: "This is not a medical diagnosis. 23andMe chip data often gives false positives for rare variants. Confirm a serious finding with a clinical test, and do not change any medication without talking to a doctor.",
+  tabNews: "New",
+  tabNewsIntro: "Hits that have appeared, changed or gone since you last marked them as seen.",
+  tabHealth: "Health",
+  tabHealthIntro: "Variants classified by ClinVar of which you have at least one copy. One copy of a recessively inherited variant usually means you are a carrier, not that you have the condition. Insertions and deletions are shown only when the case is unambiguous.",
+  tabHealthLevels: ["All review levels", "At least 1 star", "At least 2 stars", "Expert panel or practice guideline"],
+  tabTraits: "Research associations",
+  tabTraitsIntro: "Associations from the GWAS Catalog where you have the study's effect allele. An association is a statistical observation in a large group of people, not a statement about you. Certainty says how sure it is that the association is real. Effect says how large a difference the allele goes with, and the difference is usually small. An association does not prove that the allele causes the difference.",
+  tabTraitsLevels: ["All certainty levels", "At least strong certainty (p ≤ 1e-10)", "Very strong certainty (p ≤ 1e-20)"],
+  tabTraitsKinds: ["Diseases and traits", "Lab and concentration measurements", "All research associations"],
+  tabDrugs: "Medicines",
+  tabDrugsIntro: "CPIC's drug recommendations for the genes where your raw data showed a variant, and ClinPGx's annotations for single markers. No recommendation is shown for a gene where no variant was seen, unless all of its positions could be checked.",
+  tabDrugsLevels: ["All evidence levels", "At least moderate evidence", "Strong evidence only"],
+  steps: { lataus: "Downloading", vertailu: "Comparing" },
+  preparing: "Preparing",
+  statuses: { new: "New", changed: "Changed", removed: "Removed" },
+  categories: {
+    "patogeeninen": "Pathogenic", "lääkevaste": "Drug response", "riskitekijä": "Risk factor",
+    "Efficacy": "Efficacy", "Toxicity": "Side effects", "Dosage": "Dosage",
+    "Metabolism/PK": "Metabolism", "PD": "Mechanism of action", "Other": "Other response",
+  },
+  tracked: {
+    significance: "Classification", review_status: "Review status", phenotypes: "Condition",
+    p_value: "p-value", effect: "Effect", trait: "Trait",
+    level: "Evidence level", text: "Interpretation", drugs: "Drugs",
+    diplotype: "Alleles", phenotype: "Phenotype", implications: "Implications",
+    recommendation: "Recommendation", classification: "Strength of recommendation",
+  },
+  geneStates: {
+    "arvioitu": "Assessed", "osittainen": "Partly assessed", "oletus": "Assumed, not confirmed",
+    "epäselvä": "Unclear", "ei tulkittavissa": "Cannot be interpreted", "ei arvioitavissa": "Cannot be assessed",
+  },
+  requestFailed: status => "The request failed (" + status + ")",
+  fileInfo: (count, loaded, build) => count + " markers loaded " + loaded + (build ? ", genome build " + build : ""),
+  noFile: "No raw data file chosen yet",
+  buildWarning: "The file's genome build is not 37, so the ClinVar comparison uses rs numbers only and some markers are left out.",
+  firstUpdate: "The first update downloads about 550 MB and takes several minutes.",
+  sourceFailed: name => name + " was not updated. Its earlier results are unchanged.",
+  updateNotStarted: "The update did not start.",
+  yourGenotype: "Your genotype ",
+  unknown: "unknown",
+  inClinvar: "In ClinVar: ",
+  indel: "Insertion or deletion, interpretation less certain",
+  copies: n => n === 2 ? "2 copies" : "1 copy",
+  classification: "Classification",
+  variant: "Variant",
+  reviewStatus: "Review status",
+  lastEvaluated: "Last evaluated",
+  source: "Source",
+  openClinvar: "Open in ClinVar",
+  pathogenicAdvice: "Rare findings in chip data are often false positives. Confirm this with a clinical genetic test before drawing conclusions.",
+  effectAllele: (allele, n) => "effect allele " + allele + ", you have " + n + (n === 1 ? " copy" : " copies"),
+  inStudy: "In the study: ",
+  traitInSource: "Trait in the source",
+  effectValue: "Effect (OR or beta)",
+  confidenceInterval: "Confidence interval",
+  alleleFrequency: "Effect allele frequency",
+  study: "Study",
+  publication: "Publication",
+  openGwas: "Open in the GWAS Catalog",
+  group: "group: ",
+  resultUnusual: "Result differs from the usual",
+  resultUsual: "Usual result",
+  resultNoInterpretation: "CPIC gives no interpretation for the result",
+  notAssessed: "Not assessed: ",
+  othersNotExcluded: "Other alleles could not be excluded",
+  cpicSummary: "CPIC's recommendation",
+  phenotype: "Phenotype",
+  implications: "Implications",
+  strength: "Strength of recommendation",
+  comments: "Comments",
+  guideline: "Guideline",
+  openCpic: "Open the CPIC guideline",
+  missingAdvice: genes => "The recommendation is for the case where " + genes + " has not been tested. Its result can change the recommendation. See the state of the genes in the coverage table.",
+  uncertainAdvice: "The result rests only on the positions the chip measures. See the coverage table for the alleles that could not be excluded.",
+  pgxSummary: "ClinPGx's description",
+  singleMarker: "Single marker",
+  condition: "Condition",
+  openPgx: "Open in ClinPGx",
+  certainty: "Certainty",
+  effectSize: "Size of the effect",
+  effect: "Effect",
+  goesUp: "goes with higher",
+  goesDown: "goes with lower",
+  untitled: "Untitled",
+  removedNote: "The source no longer supports this hit: the classification has changed or the record has been removed.",
+  details: "Details and source",
+  phenotypeUnknown: "phenotype unknown",
+  or: " or ",
+  and: " and ",
+  showAllNotExcluded: n => "Show all " + n + " alleles that could not be excluded",
+  assumed: "Assumed: ",
+  genesTitle: "What could be assessed about the drug genes",
+  genesIntro: "A short list of hits does not mean the medicines suit you. A result holds only for the positions the chip measures: “positions on chip” says how many of the gene's defining positions were found in your raw data. “Assumed” means no variants were seen at the measured positions, but a variant could not be ruled out. No drug recommendation is shown for it.",
+  genesColumns: ["Gene", "State", "Alleles", "Phenotype", "Positions on chip"],
+  startTitle: "Start by choosing a 23andMe raw data file",
+  startHow: "Download the file from your 23andMe account under Settings, 23andMe Data, Download raw data. Unzip the package and choose the text file inside it.",
+  startPrivacy: "The file is read on this computer only. Only whole public databases are fetched from the network, and nothing from your DNA data is added to the requests.",
+  fetchTitle: "Next, fetch the research sources",
+  fetchHow: "Press Update sources. The first run downloads about 550 MB and sets the baseline that later updates are compared with.",
+  notComparedTitle: "Not compared yet",
+  notCompared: names => names + ": this source has not been compared with this file yet. Press Update sources.",
+  nothingNewTitle: "Nothing new",
+  nothingNew: "The sources have brought no changes to your hits since you last marked them as seen. Press Update sources to fetch the latest versions.",
+  noHitsTitle: "No hits with these filters",
+  loosen: "Try a wider search or remove a filter.",
+  noDrugHits: "Your raw data showed no drug-gene variants that the sources have a recommendation for. This does not mean the medicines suit you: see the coverage table for what could be assessed.",
+  noSourceHits: "This source has no hits that match your genotype.",
+  searchPlaceholder: "Search by name, gene or rs number",
+  search: "Search",
+  evidenceFilter: "Strength of evidence",
+  topicFilter: "Topic",
+  allTopics: "All topics",
+  kindFilter: "Kind of research association",
+  markSeen: "Mark as seen",
+  missingFromList: names => names + ": this source has not been compared with this file yet, so its hits are missing from this list.",
+  range: (first, last, total) => "Hits " + first + "–" + last + " of " + total,
+  previous: "Previous",
+  next: "Next",
+  offline: "Cannot reach the app. Is it still running?",
+  baselineDone: "Sources fetched. This run is the baseline, and later updates show what has changed since.",
+  updateDone: (added, changed, removed) => "Update finished: " + added + " new, " + changed + " changed and " + removed + " removed hits.",
+  readingFile: name => "Reading the file " + name + "…",
+  fileRead: count => "File read: " + count + " markers. Press Update sources to compare.",
+  keptOld: ". The earlier file and results are unchanged.",
+},
+// --- strings: end ---
+};
+
+// --- language ----------------------------------------------------------------
+const LANG_KEY = "dnascan.lang";
+const known = code => Object.prototype.hasOwnProperty.call(STRINGS, code || "");
+function initialLang() {
+  const asked = new URLSearchParams(location.search).get("lang");
+  if (known(asked)) {
+    try { localStorage.setItem(LANG_KEY, asked); } catch (e) {}
+    // the choice is remembered, so the address must not bring it back after a later switch
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    return asked;
+  }
+  try { const saved = localStorage.getItem(LANG_KEY); if (known(saved)) return saved; } catch (e) {}
+  // Finnish for anyone who lists Finnish among their languages; English for everyone else
+  const wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+  return wanted.some(l => /^fi\b/i.test(l)) ? "fi" : "en";
+}
+let lang = initialLang();
+let L = STRINGS[lang];
+
+function tabs() {
+  const zip = (values, labels) => values.map((v, i) => [v, labels[i]]);
+  return [
+    { id: "news", label: L.tabNews, sources: null, intro: L.tabNewsIntro },
+    { id: "health", label: L.tabHealth, sources: ["clinvar"], intro: L.tabHealthIntro,
+      levels: zip([0, 1, 2, 3], L.tabHealthLevels) },
+    { id: "traits", label: L.tabTraits, sources: ["gwas"], intro: L.tabTraitsIntro,
+      levels: zip([0, 2, 3], L.tabTraitsLevels),
+      kinds: zip(["traits", "measurements", ""], L.tabTraitsKinds) },
+    { id: "drugs", label: L.tabDrugs, sources: ["cpic", "pgx"], intro: L.tabDrugsIntro,
+      levels: zip([0, 3, 4], L.tabDrugsLevels) },
+  ];
+}
 const SOURCE_NAMES = { clinvar: "ClinVar", gwas: "GWAS Catalog", cpic: "CPIC", pgx: "ClinPGx" };
-const STEP_NAMES = { lataus: "Ladataan", vertailu: "Verrataan" };
-const STATUS_NAMES = { new: "Uusi", changed: "Muuttunut", removed: "Poistunut" };
-const CATEGORY_NAMES = {
-  "patogeeninen": "Patogeeninen", "lääkevaste": "Lääkevaste", "riskitekijä": "Riskitekijä",
-  "Efficacy": "Teho", "Toxicity": "Haittavaikutukset", "Dosage": "Annostus",
-  "Metabolism/PK": "Aineenvaihdunta elimistössä", "PD": "Vaikutustapa", "Other": "Muu vaste",
-};
 // ClinPGx joins several categories with ";"
-const categoryName = c => String(c || "").split(";").map(x => CATEGORY_NAMES[x.trim()] || x.trim()).join(", ");
-const TRACKED_NAMES = {
-  significance: "Luokitus", review_status: "Tarkastustaso", phenotypes: "Tila",
-  p_value: "p-arvo", effect: "Vaikutus", trait: "Ominaisuus",
-  level: "Näyttötaso", text: "Tulkinta", drugs: "Lääkkeet",
-  diplotype: "Alleelit", phenotype: "Fenotyyppi", implications: "Merkitys",
-  recommendation: "Suositus", classification: "Suosituksen vahvuus",
-};
-const GENE_STATES = {
-  "arvioitu": ["ok", "Arvioitu"], "osittainen": ["partial", "Osittain arvioitu"],
-  "oletus": ["presumed", "Oletus, ei todettu"],
-  "epäselvä": ["unclear", "Epäselvä"], "ei tulkittavissa": ["unclear", "Ei tulkittavissa"],
-  "ei arvioitavissa": ["none", "Ei arvioitavissa"],
+const categoryName = c => String(c || "").split(";").map(x => L.categories[x.trim()] || x.trim()).join(", ");
+const GENE_STATE_CLASSES = {
+  "arvioitu": "ok", "osittainen": "partial", "oletus": "presumed",
+  "epäselvä": "unclear", "ei tulkittavissa": "unclear", "ei arvioitavissa": "none",
 };
 const PAGE = 50;
 const state = { tab: "health", q: "", level: 0, category: "", kind: "traits", offset: 0, status: null, wasRunning: false, uploading: false, flash: null };
@@ -238,56 +523,64 @@ function el(tag, attrs, ...children) {
   }
   return node;
 }
-const num = n => Number(n).toLocaleString("fi-FI");
-const date = iso => { const d = new Date(iso); return isNaN(d) ? (iso || "") : d.toLocaleDateString("fi-FI"); };
-const mb = n => (n / 1048576).toFixed(n > 10485760 ? 0 : 1).replace(".", ",") + " Mt";
+const num = n => Number(n).toLocaleString(L.locale);
+const date = iso => { const d = new Date(iso); return isNaN(d) ? (iso || "") : d.toLocaleDateString(L.locale); };
+const mb = n => L.megabytes((n / 1048576).toFixed(n > 10485760 ? 0 : 1));
 function link(href, text) {
   let safe = "#";
   try { const u = new URL(/^https?:/i.test(href) ? href : "https://" + href); if (u.protocol === "https:" || u.protocol === "http:") safe = u.href; } catch (e) {}
   return el("a", { href: safe, target: "_blank", rel: "noopener noreferrer" }, text);
 }
 async function api(path, options) {
-  const res = await fetch(path, options);
+  // the server writes its own messages and the explanations in the language asked for
+  const res = await fetch(path + (path.includes("?") ? "&" : "?") + "lang=" + lang, options);
   let data = null;
   try { data = await res.json(); } catch (e) {}
-  if (!res.ok) throw new Error((data && data.error) || "Pyyntö epäonnistui (" + res.status + ")");
+  if (!res.ok) throw new Error((data && data.error) || L.requestFailed(res.status));
   return data;
 }
 
 // --- header and status ------------------------------------------------------
+function renderChrome() {
+  document.documentElement.lang = lang;
+  document.title = L.title;
+  document.getElementById("apptitle").textContent = L.title;
+  document.getElementById("choose").textContent = L.choose;
+  document.getElementById("update").textContent = L.update;
+  document.getElementById("notice").textContent = L.notice;
+  if (!state.status) document.getElementById("fileinfo").textContent = L.loading;
+  for (const b of document.querySelectorAll("#lang button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+}
 function renderStatus() {
   const st = state.status, box = document.getElementById("status");
   const info = document.getElementById("fileinfo"), upd = document.getElementById("update");
   box.replaceChildren();
   if (!st) return;
   const running = st.update.running;
-  info.textContent = st.file
-    ? num(st.file.count) + " geenimerkkiä ladattu " + date(st.file.loaded) + (st.file.build ? ", genomiversio " + st.file.build : "")
-    : "Raakadatatiedostoa ei ole vielä valittu";
+  info.textContent = st.file ? L.fileInfo(num(st.file.count), date(st.file.loaded), st.file.build) : L.noFile;
   upd.disabled = !st.file || running || state.uploading;
   document.getElementById("choose").disabled = running || state.uploading;
 
   if (state.flash) box.append(el("div", { class: "message " + state.flash.kind }, el("p", {}, state.flash.text)));
   if (st.file && st.file.build !== 37) {
-    box.append(el("div", { class: "message warn" }, el("p", {},
-      "Tiedoston genomiversio ei ole 37, joten ClinVar-vertailu tehdään vain rs-tunnisteilla ja osa merkeistä jää pois.")));
+    box.append(el("div", { class: "message warn" }, el("p", {}, L.buildWarning)));
   }
   if (running) {
     const u = st.update, known = u.total_bytes > 0;
-    const what = (STEP_NAMES[u.step] || "Valmistellaan") + " " + (SOURCE_NAMES[u.source] || "") +
+    const what = (L.steps[u.step] || L.preparing) + " " + (SOURCE_NAMES[u.source] || "") +
       (u.step === "lataus" && u.done_bytes ? " " + mb(u.done_bytes) + (known ? " / " + mb(u.total_bytes) : "") : "");
     const bar = el("div", { class: "bar" + (known ? "" : " unknown") }, el("i", {}));
     if (known) bar.firstChild.style.width = Math.round(100 * u.done_bytes / u.total_bytes) + "%";
     box.append(el("div", { class: "message" },
       el("p", {}, what.trim() + "…"),
-      el("p", {}, "Ensimmäinen päivitys lataa noin 550 Mt ja kestää useita minuutteja."), bar));
+      el("p", {}, L.firstUpdate), bar));
   } else {
     // errors of the last run, plus ones stored from before a restart
     const errors = Object.assign({}, st.update.errors || {});
     for (const [src, s] of Object.entries(st.sources)) if (s.error && !errors[src]) errors[src] = s.error;
     for (const [src, text] of Object.entries(errors)) {
       box.append(el("div", { class: "message error" },
-        el("p", {}, SOURCE_NAMES[src] ? SOURCE_NAMES[src] + " jäi päivittämättä. Sen aiemmat tulokset ovat ennallaan." : "Päivitys ei käynnistynyt."), el("p", {}, text)));
+        el("p", {}, SOURCE_NAMES[src] ? L.sourceFailed(SOURCE_NAMES[src]) : L.updateNotStarted), el("p", {}, text)));
     }
   }
   const versions = Object.entries(st.sources).filter(([, s]) => s.version);
@@ -299,7 +592,7 @@ function renderStatus() {
 
 function renderTabs() {
   const st = state.status, bar = document.getElementById("tabs");
-  bar.replaceChildren(...TABS.map(t => {
+  bar.replaceChildren(...tabs().map(t => {
     let n = 0;
     if (st) n = t.sources ? t.sources.reduce((a, s) => a + (st.counts[s] || 0), 0) : st.counts.news;
     const fresh = t.id === "news" && n > 0;
@@ -317,7 +610,7 @@ function bands(on, of) {
 function genotype(hit) {
   if (hit.source === "cpic") return el("div", { class: "diplo" }, hit.genotype);
   const risk = hit.detail.risk_allele;
-  return el("div", { class: "geno", "aria-label": "Genotyyppisi " + hit.genotype },
+  return el("div", { class: "geno", "aria-label": L.yourGenotype + hit.genotype },
     [...(hit.genotype || "")].map(b => el("span", { class: "base " + b + (b === risk ? " risk" : "") }, b)));
 }
 function rows(pairs) {
@@ -325,85 +618,85 @@ function rows(pairs) {
     .flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]));
 }
 function text(v) {
-  if (v && typeof v === "object") return Object.entries(v).map(([k, x]) => k + ": " + (x === null ? "ei tiedossa" : x)).join("; ");
-  return v === null || v === undefined || v === "" ? "ei tiedossa" : String(v);
+  if (v && typeof v === "object") return Object.entries(v).map(([k, x]) => k + ": " + (x === null ? L.unknown : x)).join("; ");
+  return v === null || v === undefined || v === "" ? L.unknown : String(v);
 }
 function renderHit(hit) {
   const d = hit.detail || {}, tags = [], meta = [], more = [];
   const ex = hit.explain || {};
   let advice = null, scale = 4, evidenceText = hit.evidence_label, original = null, summaryLabel = null;
-  if (hit.status) tags.push(el("span", { class: "tag " + hit.status }, STATUS_NAMES[hit.status]));
+  if (hit.status) tags.push(el("span", { class: "tag " + hit.status }, L.statuses[hit.status]));
 
   if (hit.source === "clinvar") {
     const pathogenic = hit.category === "patogeeninen";
-    tags.push(el("span", { class: "tag" + (pathogenic ? " alert" : "") }, CATEGORY_NAMES[hit.category] || hit.category));
-    if (ex.title_fi) original = "ClinVarissa: " + hit.title;
-    if (d.indel) tags.push(el("span", { class: "tag caution" }, "Insertio tai deleetio, tulkinta epävarmempi"));
-    meta.push(hit.gene, hit.rsid, hit.copies === 2 ? "2 kopiota" : "1 kopio");
-    more.push(["Luokitus", d.tracked.significance], ["Muutos", d.name], ["Tarkastustaso", d.tracked.review_status],
-      ["Arvioitu viimeksi", d.last_evaluated === "-" ? "" : d.last_evaluated], ["Lähde", link(hit.url, "Avaa ClinVarissa")]);
-    if (pathogenic) advice = "Sirudatan harvinaiset löydökset ovat usein vääriä positiivisia. Varmista tämä kliinisellä geenitestillä ennen kuin teet johtopäätöksiä.";
+    tags.push(el("span", { class: "tag" + (pathogenic ? " alert" : "") }, L.categories[hit.category] || hit.category));
+    if (ex.title_fi) original = L.inClinvar + hit.title;
+    if (d.indel) tags.push(el("span", { class: "tag caution" }, L.indel));
+    meta.push(hit.gene, hit.rsid, L.copies(hit.copies));
+    more.push([L.classification, d.tracked.significance], [L.variant, d.name], [L.reviewStatus, d.tracked.review_status],
+      [L.lastEvaluated, d.last_evaluated === "-" ? "" : d.last_evaluated], [L.source, link(hit.url, L.openClinvar)]);
+    if (pathogenic) advice = L.pathogenicAdvice;
   } else if (hit.source === "gwas") {
     scale = 3;
-    meta.push(hit.gene, hit.rsid, "vaikutusalleeli " + d.risk_allele + ", sinulla " + hit.copies + (hit.copies === 1 ? " kopio" : " kopiota"));
-    if (ex.title_fi) original = "Tutkimuksessa: " + hit.title;
+    meta.push(hit.gene, hit.rsid, L.effectAllele(d.risk_allele, hit.copies));
+    if (ex.title_fi) original = L.inStudy + hit.title;
     else if (hit.category && hit.category !== hit.title) tags.push(el("span", { class: "tag" }, hit.category));
-    more.push(["Ominaisuus lähteessä", hit.category], ["Vaikutus (OR tai beta)", d.effect], ["Luottamusväli", d.ci],
-      ["Vaikutusalleelin yleisyys", d.risk_freq === "NR" ? "" : d.risk_freq],
-      ["Tutkimus", [d.author, d.date].filter(Boolean).join(", ")],
-      ["Julkaisu", d.pubmed ? link("https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(d.pubmed) + "/", "PubMed " + d.pubmed) : ""],
-      ["Lähde", link(hit.url, "Avaa GWAS Catalogissa")]);
+    more.push([L.traitInSource, hit.category], [L.effectValue, d.effect], [L.confidenceInterval, d.ci],
+      [L.alleleFrequency, d.risk_freq === "NR" ? "" : d.risk_freq],
+      [L.study, [d.author, d.date].filter(Boolean).join(", ")],
+      [L.publication, d.pubmed ? link("https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(d.pubmed) + "/", "PubMed " + d.pubmed) : ""],
+      [L.source, link(hit.url, L.openGwas)]);
   } else if (hit.source === "cpic") {
-    meta.push(hit.gene, d.population && d.population !== "general" ? "ryhmä: " + d.population : "");
+    meta.push(hit.gene, d.population && d.population !== "general" ? L.group + d.population : "");
     // actionable is null when CPIC itself gives no interpretation (indeterminate)
-    if (d.actionable === true) tags.push(el("span", { class: "tag alert" }, "Poikkeava tulos"));
-    else if (d.actionable === false) tags.push(el("span", { class: "tag" }, "Tavanomainen tulos"));
-    else tags.push(el("span", { class: "tag caution" }, "CPIC ei anna tulokselle tulkintaa"));
+    if (d.actionable === true) tags.push(el("span", { class: "tag alert" }, L.resultUnusual));
+    else if (d.actionable === false) tags.push(el("span", { class: "tag" }, L.resultUsual));
+    else tags.push(el("span", { class: "tag caution" }, L.resultNoInterpretation));
     const missing = d.missing_genes || [];
-    if (missing.length) tags.push(el("span", { class: "tag caution" }, "Ei arvioitu: " + missing.join(", ")));
-    else if (d.uncertain) tags.push(el("span", { class: "tag caution" }, "Muita alleeleja ei voitu sulkea pois"));
-    summaryLabel = "CPIC:n suositus (englanniksi)";
-    more.push(["Fenotyyppi", text(d.tracked.phenotype)], ["Merkitys", d.implications], ["Suosituksen vahvuus", d.tracked.classification],
-      ["Huomioita", d.comments === "n/a" ? "" : d.comments], ["Hoitosuositus", link(hit.url, d.guideline || "Avaa CPIC-suositus")]);
-    if (missing.length) advice = "Suositus on tilanteeseen, jossa geeniä " + missing.join(", ") + " ei ole testattu. Sen tulos voi muuttaa suositusta. Katso geenien tila kattavuustaulukosta.";
-    else if (d.uncertain) advice = "Tulos perustuu vain niihin kohtiin, jotka siru mittaa. Katso kattavuustaulukosta, mitä alleeleja ei voitu sulkea pois.";
+    if (missing.length) tags.push(el("span", { class: "tag caution" }, L.notAssessed + missing.join(", ")));
+    else if (d.uncertain) tags.push(el("span", { class: "tag caution" }, L.othersNotExcluded));
+    summaryLabel = L.cpicSummary;
+    more.push([L.phenotype, text(d.tracked.phenotype)], [L.implications, d.implications], [L.strength, d.tracked.classification],
+      [L.comments, d.comments === "n/a" ? "" : d.comments], [L.guideline, link(hit.url, d.guideline || L.openCpic)]);
+    if (missing.length) advice = L.missingAdvice(missing.join(", "));
+    else if (d.uncertain) advice = L.uncertainAdvice;
   } else {
     meta.push(hit.gene, hit.rsid, categoryName(hit.category));
-    summaryLabel = "ClinPGx:n kuvaus (englanniksi)";
-    tags.push(el("span", { class: "tag" }, "Yksittäinen geenimerkki"));
-    more.push(["Tila", d.phenotypes], ["Lähde", link(hit.url, "Avaa ClinPGx:ssä")]);
+    summaryLabel = L.pgxSummary;
+    tags.push(el("span", { class: "tag" }, L.singleMarker));
+    more.push([L.condition, d.phenotypes], [L.source, link(hit.url, L.openPgx)]);
   }
   if (hit.status === "changed" && hit.prev) {
     for (const [k, old] of Object.entries(hit.prev)) {
       const now = d.tracked[k];
-      if (text(old) !== text(now)) more.unshift([TRACKED_NAMES[k] || k, el("span", { class: "diff" }, el("s", {}, text(old)), " → " + text(now))]);
+      if (text(old) !== text(now)) more.unshift([L.tracked[k] || k, el("span", { class: "diff" }, el("s", {}, text(old)), " → " + text(now))]);
     }
   }
   // Certainty and effect size are different things and are shown as separate scales.
-  if (ex.certainty) more.push(["Varmuus", ex.certainty.help]);
-  if (ex.effect) more.push(["Vaikutuksen suuruus", ex.effect.help]);
+  if (ex.certainty) more.push([L.certainty, ex.certainty.help]);
+  if (ex.effect) more.push([L.effectSize, ex.effect.help]);
   const scales = [el("div", { class: "scale" },
-    el("span", { class: "scale-name" }, "Varmuus"),
+    el("span", { class: "scale-name" }, L.certainty),
     bands(Math.min(hit.evidence, scale), scale),
     ex.certainty ? el("span", { class: "scale-value" }, ex.certainty.label) : null,
     el("span", {}, evidenceText))];
   if (ex.effect) scales.push(el("div", { class: "scale" },
-    el("span", { class: "scale-name" }, "Vaikutus"),
+    el("span", { class: "scale-name" }, L.effect),
     ex.effect.level ? bands(ex.effect.level, 4) : null,
     el("span", { class: "scale-value" }, ex.effect.label),
-    ex.effect.direction ? el("span", {}, ex.effect.direction === "up" ? "liittyy suurempaan" : "liittyy pienempään") : null));
+    ex.effect.direction ? el("span", {}, ex.effect.direction === "up" ? L.goesUp : L.goesDown) : null));
   return el("li", { class: "hit" + (hit.status === "removed" ? " gone" : "") },
     el("div", {}, genotype(hit)),
     el("div", {},
-      el("h3", {}, ex.title_fi || hit.title || "Nimetön"),
+      el("h3", {}, ex.title_fi || hit.title || L.untitled),
       original ? el("div", { class: "orig" }, original) : null,
       el("div", { class: "meta" }, meta.filter(Boolean).map(m => el("span", {}, m))),
       ex.sentence ? el("p", { class: "explain" }, ex.sentence) : null,
       hit.summary && hit.source !== "clinvar" ? el("p", { class: "summary source-text" }, summaryLabel ? el("b", {}, summaryLabel + ": ") : null, hit.summary) : null,
-      hit.status === "removed" ? el("p", { class: "summary" }, "Lähde ei enää tue tätä osumaa: luokitus on muuttunut tai tieto on poistettu.") : null,
+      hit.status === "removed" ? el("p", { class: "summary" }, L.removedNote) : null,
       tags.length ? el("div", { class: "tags" }, tags) : null),
     el("div", { class: "evidence" }, scales),
-    el("details", { class: "more", open: hit.status === "changed" }, el("summary", {}, "Tiedot ja lähde"), rows(more),
+    el("details", { class: "more", open: hit.status === "changed" }, el("summary", {}, L.details), rows(more),
       advice ? el("p", { class: "advice" }, advice) : null));
 }
 
@@ -411,27 +704,27 @@ function renderHit(hit) {
 function renderGenes(genes) {
   if (!genes.length) return null;
   const body = genes.flatMap(g => {
-    const [cls, label] = GENE_STATES[g.status] || ["none", g.status];
+    const cls = GENE_STATE_CLASSES[g.status] || "none", label = L.geneStates[g.status] || g.status;
     const result = g.alternatives.length
-      ? g.alternatives.map(a => a.diplotype + " (" + (a.phenotype || "fenotyyppi ei tiedossa") + ")").join(" tai ")
-      : g.diplotypes.join(" tai ");
+      ? g.alternatives.map(a => a.diplotype + " (" + (a.phenotype || L.phenotypeUnknown) + ")").join(L.or)
+      : g.diplotypes.join(L.or);
     const notes = g.notes.length ? el("tr", { class: "gene-notes" }, el("td", { class: "notes", colspan: 5 }, g.notes.join(" "),
       (g.not_excluded || []).length > 8 ? el("details", {},
-        el("summary", {}, "Näytä kaikki " + g.not_excluded.length + " alleelia, joita ei voitu sulkea pois"),
+        el("summary", {}, L.showAllNotExcluded(g.not_excluded.length)),
         g.not_excluded.join(", ")) : null)) : null;
     return [el("tr", { class: notes ? "has-notes" : "" },
       el("td", {}, el("strong", {}, g.gene)),
       el("td", {}, el("span", { class: "state " + cls }, label)),
       el("td", {}, result || "–"),
       el("td", {}, g.status === "oletus" && g.phenotype
-        ? el("span", { class: "presumed-result" }, "Oletus: " + g.phenotype) : (g.phenotype || "–")),
+        ? el("span", { class: "presumed-result" }, L.assumed + g.phenotype) : (g.phenotype || "–")),
       el("td", { class: "num" }, g.total ? g.covered + " / " + g.total : "–")), notes];
   });
   return el("div", { class: "genes" },
-    el("h2", {}, "Mitä lääkegeeneistä voitiin arvioida"),
-    el("p", { class: "intro" }, "Lyhyt osumalista ei tarkoita, että lääkkeet sopivat sinulle. Tulos pätee vain niihin kohtiin, jotka siru mittaa: ”kohtia sirulla” kertoo, kuinka moni geenin määrittävistä kohdista löytyi raakadatastasi. ”Oletus” tarkoittaa, että mitatuissa kohdissa ei näkynyt muutoksia, mutta muutosta ei voitu sulkea pois. Siitä ei näytetä lääkesuositusta."),
+    el("h2", {}, L.genesTitle),
+    el("p", { class: "intro" }, L.genesIntro),
     el("div", { class: "table-wrap" }, el("table", {},
-      el("thead", {}, el("tr", {}, ["Geeni", "Tila", "Alleelit", "Fenotyyppi", "Kohtia sirulla"].map(h => el("th", { scope: "col" }, h)))),
+      el("thead", {}, el("tr", {}, L.genesColumns.map(h => el("th", { scope: "col" }, h)))),
       el("tbody", {}, body))));
 }
 
@@ -439,30 +732,29 @@ function renderGenes(genes) {
 function emptyState(tab) {
   const st = state.status;
   if (!st || !st.file) return el("div", { class: "empty" },
-    el("h2", {}, "Aloita valitsemalla 23andMe-raakadatatiedosto"),
-    el("p", {}, "Lataa tiedosto 23andMe-tililtäsi kohdasta Settings, 23andMe Data, Download raw data. Pura zip-paketti ja valitse sen sisältämä tekstitiedosto."),
-    el("p", {}, "Tiedosto luetaan vain tälle koneelle. Verkosta haetaan ainoastaan julkiset tietokannat kokonaisina, eikä pyyntöihin lisätä mitään DNA-datastasi."));
+    el("h2", {}, L.startTitle),
+    el("p", {}, L.startHow),
+    el("p", {}, L.startPrivacy));
   if (!Object.values(st.sources).some(s => s.version)) return el("div", { class: "empty" },
-    el("h2", {}, "Hae seuraavaksi tutkimuslähteet"),
-    el("p", {}, "Paina Päivitä lähteet. Ensimmäinen kerta lataa noin 550 Mt ja muodostaa lähtötason, johon myöhemmät päivitykset verrataan."));
+    el("h2", {}, L.fetchTitle),
+    el("p", {}, L.fetchHow));
   // a source that has not been compared against this file must not read as "no hits"
   const pending = (tab.sources || []).filter(s => !st.sources[s].version);
   if (pending.length) return el("div", { class: "empty" },
-    el("h2", {}, "Vertailua ei ole vielä tehty"),
-    el("p", {}, pending.map(s => SOURCE_NAMES[s]).join(" ja ") + ": lähdettä ei ole vielä verrattu tähän tiedostoon. Paina Päivitä lähteet."),
+    el("h2", {}, L.notComparedTitle),
+    el("p", {}, L.notCompared(pending.map(s => SOURCE_NAMES[s]).join(L.and))),
     pending.filter(s => st.sources[s].error).map(s => el("p", {}, SOURCE_NAMES[s] + ": " + st.sources[s].error)));
   if (tab.id === "news") return el("div", { class: "empty" },
-    el("h2", {}, "Ei uutta"),
-    el("p", {}, "Lähteistä ei ole tullut muutoksia osumiisi sen jälkeen, kun viimeksi merkitsit ne nähdyiksi. Paina Päivitä lähteet hakeaksesi uusimmat versiot."));
-  return el("div", { class: "empty" }, el("h2", {}, "Ei osumia näillä rajauksilla"),
-    el("p", {}, state.q || state.level || state.category || (tab.kinds && state.kind) ? "Kokeile väljempää hakua tai poista rajaus." : (tab.id === "drugs"
-      ? "Raakadatastasi ei löytynyt lääkegeenien muutoksia, joihin lähteissä on suositus. Tämä ei tarkoita, että lääkkeet sopivat sinulle: katso kattavuustaulukosta, mitä voitiin arvioida."
-      : "Tästä lähteestä ei löytynyt genotyyppiisi sopivia osumia.")));
+    el("h2", {}, L.nothingNewTitle),
+    el("p", {}, L.nothingNew));
+  return el("div", { class: "empty" }, el("h2", {}, L.noHitsTitle),
+    el("p", {}, state.q || state.level || state.category || (tab.kinds && state.kind) ? L.loosen
+      : (tab.id === "drugs" ? L.noDrugHits : L.noSourceHits)));
 }
 
 let panelRun = 0;
 async function renderPanel() {
-  const run = ++panelRun, tab = TABS.find(t => t.id === state.tab), panel = document.getElementById("panel");
+  const run = ++panelRun, tab = tabs().find(t => t.id === state.tab), panel = document.getElementById("panel");
   const params = new URLSearchParams({ limit: PAGE, offset: state.offset });
   if (tab.sources) params.set("source", tab.sources.join(",")); else params.set("news", "1");
   if (state.q) params.set("q", state.q);
@@ -489,73 +781,85 @@ async function renderPanel() {
   const hiddenByKind = kind && st && tab.sources.some(s => st.counts[s] > 0);
   const hasAny = data.total > 0 || state.q || state.level || state.category || hiddenByKind;
   if (tab.sources && hasAny) {
-    const search = el("input", { type: "search", placeholder: "Hae suomeksi tai englanniksi: nimi, geeni tai rs-tunniste", "aria-label": "Haku", value: state.q });
+    const search = el("input", { type: "search", placeholder: L.searchPlaceholder, "aria-label": L.search, value: state.q });
     let timer;
     search.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { state.q = search.value.trim(); state.offset = 0; renderPanel().then(() => { const s = document.querySelector('.filters input[type="search"]'); if (s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }); }, 300); });
-    const level = el("select", { "aria-label": "Näytön vahvuus", onchange: e => { state.level = Number(e.target.value); state.offset = 0; renderPanel(); } },
+    const level = el("select", { "aria-label": L.evidenceFilter, onchange: e => { state.level = Number(e.target.value); state.offset = 0; renderPanel(); } },
       tab.levels.map(([v, label]) => el("option", { value: v, selected: v === state.level }, label)));
-    const category = cats.length > 1 ? el("select", { "aria-label": "Aihepiiri", onchange: e => { state.category = e.target.value; state.offset = 0; renderPanel(); } },
-      el("option", { value: "" }, "Kaikki aihepiirit"),
+    const category = cats.length > 1 ? el("select", { "aria-label": L.topicFilter, onchange: e => { state.category = e.target.value; state.offset = 0; renderPanel(); } },
+      el("option", { value: "" }, L.allTopics),
       cats.slice(0, 300).map(c => el("option", { value: c.category, selected: c.category === state.category }, (c.label || categoryName(c.category)) + " (" + num(c.count) + ")"))) : null;
-    const kinds = tab.kinds ? el("select", { "aria-label": "Tutkimusyhteyden laji", onchange: e => { state.kind = e.target.value; state.category = ""; state.offset = 0; renderPanel(); } },
+    const kinds = tab.kinds ? el("select", { "aria-label": L.kindFilter, onchange: e => { state.kind = e.target.value; state.category = ""; state.offset = 0; renderPanel(); } },
       tab.kinds.map(([v, label]) => el("option", { value: v, selected: v === state.kind }, label))) : null;
     parts.push(el("div", { class: "filters" }, search, kinds, level, category));
   }
   if (tab.id === "news" && data.total) {
-    parts.push(el("div", { class: "filters" }, el("button", { class: "btn small", type: "button", onclick: async () => { try { await api("/api/seen", { method: "POST" }); } catch (err) { state.flash = { kind: "error", text: err.message }; } await refresh(); } }, "Merkitse nähdyiksi")));
+    parts.push(el("div", { class: "filters" }, el("button", { class: "btn small", type: "button", onclick: async () => { try { await api("/api/seen", { method: "POST" }); } catch (err) { state.flash = { kind: "error", text: err.message }; } await refresh(); } }, L.markSeen)));
   }
   const notCompared = st && st.file && data.total ? (tab.sources || []).filter(s => !st.sources[s].version) : [];
   if (notCompared.length) parts.push(el("div", { class: "message warn" }, el("p", {},
-    notCompared.map(s => SOURCE_NAMES[s]).join(" ja ") + ": lähdettä ei ole vielä verrattu tähän tiedostoon, joten sen osumat puuttuvat tästä listasta.")));
+    L.missingFromList(notCompared.map(s => SOURCE_NAMES[s]).join(L.and)))));
   if (!data.total) parts.push(emptyState(tab));
   else {
     const last = Math.min(state.offset + data.items.length, data.total);
-    parts.push(el("p", { class: "count" }, "Osumat " + num(state.offset + 1) + "–" + num(last) + " / " + num(data.total)));
+    parts.push(el("p", { class: "count" }, L.range(num(state.offset + 1), num(last), num(data.total))));
     parts.push(el("ul", { class: "hits" }, data.items.map(renderHit)));
     if (data.total > PAGE) parts.push(el("div", { class: "pager" },
-      el("button", { class: "btn small", type: "button", disabled: state.offset === 0, onclick: () => { state.offset = Math.max(0, state.offset - PAGE); renderPanel().then(() => panel.scrollIntoView()); } }, "Edelliset"),
-      el("button", { class: "btn small", type: "button", disabled: last >= data.total, onclick: () => { state.offset += PAGE; renderPanel().then(() => panel.scrollIntoView()); } }, "Seuraavat")));
+      el("button", { class: "btn small", type: "button", disabled: state.offset === 0, onclick: () => { state.offset = Math.max(0, state.offset - PAGE); renderPanel().then(() => panel.scrollIntoView()); } }, L.previous),
+      el("button", { class: "btn small", type: "button", disabled: last >= data.total, onclick: () => { state.offset += PAGE; renderPanel().then(() => panel.scrollIntoView()); } }, L.next)));
   }
   panel.replaceChildren(...parts.filter(Boolean));
 }
 
 // --- actions -----------------------------------------------------------------
+let refreshTimer = null;
 async function refresh() {
+  clearTimeout(refreshTimer);
   try { state.status = await api("/api/status"); }
   catch (err) {
-    state.flash = { kind: "error", text: "Sovellukseen ei saada yhteyttä. Onko se vielä käynnissä?" };
+    state.flash = { kind: "error", text: L.offline, offline: true };
     renderStatus();
-    if (state.wasRunning) setTimeout(refresh, 5000);  // keep following an update that was running
+    if (state.wasRunning) refreshTimer = setTimeout(refresh, 5000);  // keep following an update that was running
     return;
   }
-  if (state.flash && state.flash.text.startsWith("Sovellukseen ei saada")) state.flash = null;
+  if (state.flash && state.flash.offline) state.flash = null;
   const running = state.status.update.running;
   if (state.wasRunning && !running) {
     const r = Object.values(state.status.update.results || {});
     const total = k => r.reduce((a, x) => a + (x[k] || 0), 0);
     state.flash = r.length && r.every(x => x.baseline)
-      ? { kind: "", text: "Lähteet haettu. Tämä ajo on lähtötaso, ja seuraavat päivitykset näyttävät muutokset siihen." }
-      : { kind: "", text: "Päivitys valmis: " + total("new") + " uutta, " + total("changed") + " muuttunutta ja " + total("removed") + " poistunutta osumaa." };
+      ? { kind: "", text: L.baselineDone }
+      : { kind: "", text: L.updateDone(total("new"), total("changed"), total("removed")) };
     if (total("new") + total("changed") + total("removed") > 0) state.tab = "news";
   }
   state.wasRunning = running;
   renderStatus(); renderTabs();
   if (!running) await renderPanel();
-  if (running) setTimeout(refresh, 2000);
+  if (running) refreshTimer = setTimeout(refresh, 2000);
 }
 
+document.getElementById("lang").addEventListener("click", async e => {
+  const chosen = e.target.dataset && e.target.dataset.lang;
+  if (!known(chosen) || chosen === lang) return;
+  lang = chosen;
+  L = STRINGS[lang];
+  try { localStorage.setItem(LANG_KEY, lang); } catch (err) {}
+  state.flash = null;  // it was written in the other language
+  renderChrome();
+  await refresh();
+});
 document.getElementById("choose").addEventListener("click", () => document.getElementById("file").click());
 document.getElementById("file").addEventListener("change", async e => {
   const file = e.target.files[0];
   e.target.value = "";
   if (!file) return;
-  state.flash = { kind: "", text: "Luetaan tiedostoa " + file.name + "…" };
+  state.flash = { kind: "", text: L.readingFile(file.name) };
   state.uploading = true;
   renderStatus();
   try {
     const res = await api("/api/upload", { method: "POST", body: file });
-    state.flash = { kind: "", text: "Tiedosto luettu: " + num(res.count) + " geenimerkkiä. Paina Päivitä lähteet vertaillaksesi." };
-  } catch (err) { state.flash = { kind: "error", text: err.message + ". Aiempi tiedosto ja tulokset ovat ennallaan." }; }
+    state.flash = { kind: "", text: L.fileRead(num(res.count)) };
+  } catch (err) { state.flash = { kind: "error", text: err.message + L.keptOld }; }
   state.uploading = false;
   await refresh();
 });
@@ -565,6 +869,7 @@ document.getElementById("update").addEventListener("click", async () => {
   catch (err) { state.flash = { kind: "error", text: err.message }; }
   await refresh();
 });
+renderChrome();
 refresh();
 </script>
 </body>

@@ -368,6 +368,75 @@ class ServerTest(unittest.TestCase):
         only = [c["category"] for c in self.get("/api/categories?source=gwas&kind=measurements")]
         self.assertEqual(sorted(only), ["testican-1 measurement", "triglyceride measurement"])
 
+    # --- English ------------------------------------------------------------------
+
+    def test_english_hits_carry_an_english_explanation(self):
+        self.seed(*self.traits(), source="gwas")
+        hit = self.get("/api/hits?source=gwas&q=diabetes&lang=en")["items"][0]
+        self.assertIsNone(hit["explain"]["title_fi"])
+        self.assertIn("You have one copy of allele A.", hit["explain"]["sentence"])
+        self.assertIn("a higher likelihood of «Type 2 diabetes»: odds ratio 1.2", hit["explain"]["sentence"])
+        self.assertEqual(hit["explain"]["effect"]["label"], "small")
+        self.assertEqual(hit["title"], "Type 2 diabetes")
+
+    def test_english_evidence_label_is_translated_only_when_shown(self):
+        self.seed(make_hit("clinvar:1", evidence_label="2/4 tähteä"))
+        self.assertEqual(self.get("/api/hits?source=clinvar&lang=en")["items"][0]["evidence_label"], "2/4 stars")
+        self.assertEqual(self.get("/api/hits?source=clinvar")["items"][0]["evidence_label"], "2/4 tähteä")
+        conn = db.connect(self.db_path)
+        stored = conn.execute("SELECT evidence_label FROM hits WHERE id = 'clinvar:1'").fetchone()[0]
+        conn.close()
+        self.assertEqual(stored, "2/4 tähteä")
+
+    def test_unknown_language_is_finnish(self):
+        self.seed(*self.traits(), source="gwas")
+        hit = self.get("/api/hits?source=gwas&q=diabetes&lang=sv")["items"][0]
+        self.assertEqual(hit["explain"]["title_fi"], "tyypin 2 diabetes")
+
+    def test_english_categories_keep_the_sources_own_names(self):
+        self.seed(*self.traits(), source="gwas")
+        cats = self.get("/api/categories?source=gwas&kind=traits&lang=en")
+        self.assertTrue(cats)
+        self.assertEqual({c["label"] for c in cats}, {None})
+
+    def test_english_measurement_filter_is_the_same(self):
+        self.seed(*self.traits(), source="gwas")
+        self.assertEqual(self.ids("/api/hits?source=gwas&kind=measurements&lang=en"),
+                         self.ids("/api/hits?source=gwas&kind=measurements"))
+
+    def test_english_errors(self):
+        status, data, _ = self.request("POST", "/api/update?lang=en")
+        self.assertEqual((status, data["error"]), (400, "Choose a raw data file first."))
+        status, data, _ = self.request("POST", "/api/upload?lang=en", body=b"hello\nworld\n")
+        self.assertEqual((status, data["error"]), (400, "The file does not look like 23andMe raw data"))
+        status, data, _ = self.request("GET", "/nothing?lang=en")
+        self.assertEqual((status, data["error"]), (404, "Not found"))
+        status, data, _ = self.request("POST", "/api/update")
+        self.assertEqual((status, data["error"]), (400, "Valitse ensin raakadatatiedosto."))
+
+    def test_english_status_translates_stored_errors_and_the_licence(self):
+        conn = db.connect(self.db_path)
+        with conn:
+            db.set_meta(conn, "source_error:gwas", "Lataus epäonnistui: timed out")
+        conn.close()
+        status = self.get("/api/status?lang=en")
+        self.assertEqual(status["sources"]["gwas"]["error"], "The download failed: timed out")
+        self.assertEqual(status["sources"]["clinvar"]["license"], "Public domain (NCBI)")
+        self.assertEqual(self.get("/api/status")["sources"]["gwas"]["error"], "Lataus epäonnistui: timed out")
+
+    def test_english_gene_notes(self):
+        self.upload()
+        self.request("POST", "/api/update")
+        self.server.updater.thread.join(timeout=10)
+        finnish, english = self.get("/api/genes"), self.get("/api/genes?lang=en")
+        self.assertTrue(finnish)
+        self.assertEqual([g["status"] for g in finnish], [g["status"] for g in english])
+        from dnascan import lang_en
+        for fi, en in zip(finnish, english):
+            self.assertEqual(en["notes"], [lang_en.text(n) for n in fi["notes"]])
+            for note in en["notes"]:
+                self.assertNotRegex(note, "[äöÄÖ]")
+
     def test_news_filter_and_seen(self):
         self.seed(make_hit(), make_hit("clinvar:2"))
         self.seed(

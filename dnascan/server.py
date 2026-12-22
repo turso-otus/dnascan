@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlsplit
 
-from . import db, terms_fi
+from . import db, lang_en, terms_fi
 from .explain import explain
 from .hits import mark_seen
 from .parser import ParseError, parse_23andme
@@ -45,6 +45,7 @@ def _like(term: str) -> str:
 class Handler(BaseHTTPRequestHandler):
     server_version = "dnascan"
     protocol_version = "HTTP/1.1"
+    lang = lang_en.DEFAULT  # the language of the request being handled, from "?lang="
 
     def log_message(self, format, *args):  # keep the terminal quiet
         pass
@@ -68,9 +69,19 @@ class Handler(BaseHTTPRequestHandler):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self._send(status, body, "application/json; charset=utf-8")
 
+    def _t(self, message: Any) -> Any:
+        """One of the app's own texts in the language the request asked for."""
+        return lang_en.text(message) if self.lang == "en" else message
+
     def _error(self, status: int, message: str) -> None:
         self.close_connection = True  # any unread request body is discarded with the socket
-        self._json(status, {"error": message})
+        self._json(status, {"error": self._t(message)})
+
+    def _query(self) -> Tuple[str, Dict[str, str]]:
+        url = urlsplit(self.path)
+        query = {k: v[-1] for k, v in parse_qs(url.query).items()}
+        self.lang = lang_en.pick(query.get("lang"))
+        return url.path, query
 
     def _allowed(self, post: bool) -> bool:
         port = self.server.server_address[1]
@@ -93,10 +104,9 @@ class Handler(BaseHTTPRequestHandler):
     # --- routing ------------------------------------------------------------
 
     def do_GET(self) -> None:
+        path, query = self._query()
         if not self._allowed(post=False):
             return self._error(403, "Pyyntö hylätty")
-        url = urlsplit(self.path)
-        query = {k: v[-1] for k, v in parse_qs(url.query).items()}
         routes: Dict[str, Callable[[Dict[str, str]], None]] = {
             "/": self._index,
             "/api/status": self._status,
@@ -104,15 +114,15 @@ class Handler(BaseHTTPRequestHandler):
             "/api/categories": self._categories,
             "/api/genes": self._genes,
         }
-        handler = routes.get(url.path)
+        handler = routes.get(path)
         if handler is None:
             return self._error(404, "Ei löydy")
         handler(query)
 
     def do_POST(self) -> None:
+        path, _ = self._query()
         if not self._allowed(post=True):
             return self._error(403, "Pyyntö hylätty")
-        path = urlsplit(self.path).path
         if path == "/api/upload":
             return self._upload()
         self._drain()
@@ -164,22 +174,18 @@ class Handler(BaseHTTPRequestHandler):
                 key: {
                     "label": SOURCES[key].label,
                     "homepage": SOURCES[key].homepage,
-                    "license": SOURCES[key].license,
+                    "license": self._t(SOURCES[key].license),
                     "version": db.get_meta(conn, "source_version:" + key),
                     "updated": db.get_meta(conn, "source_updated:" + key),
-                    "error": db.get_meta(conn, "source_error:" + key),
+                    "error": self._t(db.get_meta(conn, "source_error:" + key)),
                 }
                 for key in ORDER
             }
         finally:
             conn.close()
-        self._json(
-            200,
-            {
-                "file": file_info, "sources": sources, "counts": counts,
-                "update": dict(self.server.updater.state),
-            },
-        )
+        update = dict(self.server.updater.state)
+        update["errors"] = {key: self._t(text) for key, text in dict(update.get("errors") or {}).items()}
+        self._json(200, {"file": file_info, "sources": sources, "counts": counts, "update": update})
 
     def _where(self, query: Dict[str, str]) -> Tuple[str, List[Any]]:
         clauses: List[str] = []
@@ -247,7 +253,8 @@ class Handler(BaseHTTPRequestHandler):
             item["prev"] = json.loads(prev) if prev else None
             item.pop("content_hash", None)
             # worked out here rather than stored, so rewording never looks like a changed hit
-            item["explain"] = explain(item, self.server.glossary)
+            item["explain"] = explain(item, self.server.glossary, self.lang)
+            item["evidence_label"] = self._t(item.get("evidence_label"))
             items.append(item)
         self._json(200, {"total": total, "items": items})
 
@@ -263,9 +270,10 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             conn.close()
         glossary = self.server.glossary
+        # the sources' own names are English: only the Finnish page gets a translated label
         self._json(200, [
             {"category": r["category"], "count": r["n"],
-             "label": terms_fi.category_fi(r["category"] or "", glossary)}
+             "label": terms_fi.category_fi(r["category"] or "", glossary) if self.lang == "fi" else None}
             for r in rows
         ])
 
@@ -275,7 +283,7 @@ class Handler(BaseHTTPRequestHandler):
             calls = db.list_gene_calls(conn)
         finally:
             conn.close()
-        self._json(200, calls)
+        self._json(200, [lang_en.gene_call(c) for c in calls] if self.lang == "en" else calls)
 
     def _upload(self) -> None:
         # Held until the file is stored, so an update can't start on the old genotypes
@@ -292,7 +300,7 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 build, rows = parse_23andme(raw.decode("utf-8", errors="replace").splitlines())
             except ParseError as err:
-                return self._json(400, {"error": str(err)})
+                return self._json(400, {"error": self._t(str(err))})
             conn = self._db()
             try:
                 db.replace_genotypes(conn, build, rows, hashlib.sha256(raw).hexdigest())
@@ -309,9 +317,9 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             conn.close()
         if not loaded:
-            return self._json(400, {"error": "Valitse ensin raakadatatiedosto."})
+            return self._json(400, {"error": self._t("Valitse ensin raakadatatiedosto.")})
         if not self.server.updater.start():
-            return self._json(409, {"error": "Päivitys on jo käynnissä."})
+            return self._json(409, {"error": self._t("Päivitys on jo käynnissä.")})
         self._json(200, {"ok": True})
 
 
